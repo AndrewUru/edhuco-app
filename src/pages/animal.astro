@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import { animals, quiz } from '../data/animals';
+---
+
+<Base scene="quiz" title="Descubre tu animal de poder · EDHUCO" description="Cinco preguntas para descubrir qué animal de poder te acompaña hoy: jaguar, cóndor o serpiente.">
+  <div class="quiz" data-quiz data-state="intro">
+    <script is:inline type="application/json" data-animals set:html={JSON.stringify(animals)} />
+    <script is:inline type="application/json" data-questions set:html={JSON.stringify(quiz)} />
+
+    <section class="view intro">
+      <span class="eyebrow">Animales de poder</span>
+      <h1>¿Qué animal te acompaña hoy?</h1>
+      <p>Cinco preguntas, sin respuestas correctas. Responde con lo primero que sientas.</p>
+      <div class="trio" aria-hidden="true">
+        {
+          Object.values(animals).map((a) => (
+            <svg class="glyph" viewBox="0 0 120 120" style={`color:${a.accent}`} set:html={a.glyph} />
+          ))
+        }
+      </div>
+      <button class="btn primary big" type="button" data-begin>Empezar</button>
+    </section>
+
+    <section class="view ask" aria-live="polite">
+      <div class="dots" aria-hidden="true">{quiz.map(() => <i />)}</div>
+      <p class="count" data-count></p>
+      <h2 data-q tabindex="-1"></h2>
+      <div class="options" data-options role="group" aria-label="Respuestas"></div>
+      <button class="back" type="button" data-back>← Anterior</button>
+    </section>
+
+    <section class="view result" aria-live="polite">
+      <div class="emblem"><svg class="glyph" viewBox="0 0 120 120" aria-hidden="true" data-glyph></svg></div>
+      <span class="eyebrow">Tu animal de poder</span>
+      <h2 data-name tabindex="-1"></h2>
+      <p class="quality" data-quality></p>
+      <p class="text" data-text></p>
+      <blockquote data-question></blockquote>
+      <div class="practice">
+        <strong>Práctica de un minuto</strong>
+        <p data-practice></p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="/ritual/">Hacer el ritual sonoro</a>
+        <button class="btn" type="button" data-share>Compartir</button>
+        <button class="btn" type="button" data-again>Repetir</button>
+      </div>
+      <p class="note" data-shared hidden>Enlace copiado.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .quiz {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding: 8.5rem clamp(1.25rem, 6vw, 4rem) 3rem;
+  }
+  .view { display: none; max-width: 34rem; width: 100%; margin: 0 auto; gap: 1.1rem; }
+  [data-state='intro'] .intro,
+  [data-state='ask'] .ask,
+  [data-state='result'] .result { display: grid; }
+
+  h1 { font-size: clamp(2.8rem, 10vw, 4.6rem); }
+  h2 { font-size: clamp(2.2rem, 8vw, 3.4rem); outline: none; }
+  .intro > p { color: var(--muted); font-size: 1.05rem; }
+  .trio { display: flex; gap: 1rem; margin: 0.5rem 0; }
+  .trio .glyph { width: 76px; height: 76px; }
+  .big { min-height: 56px; font-size: 1.05rem; justify-self: start; }
+
+  .dots { display: flex; gap: 0.4rem; }
+  .dots i { width: 28px; height: 2px; background: var(--line); border-radius: 2px; transition: background 0.4s; }
+  .dots i.on { background: var(--accent); }
+  .count { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); }
+  .options { display: grid; gap: 0.6rem; }
+  .options :global(button) {
+    text-align: left;
+    padding: 1rem 1.2rem;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(8, 13, 11, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.02rem;
+    cursor: pointer;
+    min-height: 56px;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease);
+  }
+  .options :global(button:hover) { border-color: var(--accent); }
+  .options :global(button[aria-pressed='true']) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, rgba(8, 13, 11, 0.6)); }
+  .back { justify-self: start; background: none; border: 0; color: var(--soft); font: inherit; font-size: 0.88rem; cursor: pointer; padding: 0.4rem 0; }
+  .back[hidden] { display: none; }
+
+  .emblem { width: 150px; height: 150px; animation: rise 1.4s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .emblem { animation: none; } }
+  .quality { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--accent); margin-top: -0.6rem; }
+  .text { color: var(--muted); font-size: 1.05rem; }
+  blockquote { margin: 0; padding-left: 1rem; border-left: 1px solid var(--accent); font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.25; }
+  .practice {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem 1.2rem;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(8, 13, 11, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .practice strong { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .practice p { color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+</style>
+
+<script>
+  import { getForest } from '../lib/forest';
+  import { audio } from '../lib/audio';
+  import type { Animal, AnimalId } from '../data/animals';
+
+  type Q = { q: string; options: { text: string; animal: AnimalId }[] };
+
+  function setup() {
+    const root = document.querySelector<HTMLElement>('[data-quiz]');
+    if (!root) return;
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const animals = JSON.parse($('[data-animals]').textContent!) as Record<AnimalId, Animal>;
+    const questions = JSON.parse($('[data-questions]').textContent!) as Q[];
+    const answers: (AnimalId | null)[] = questions.map(() => null);
+    let i = 0;
+
+    const setAccent = (c: string) => {
+      getForest()?.setAccent(c);
+      document.documentElement.style.setProperty('--accent', c);
+    };
+
+    function render() {
+      root.dataset.state = 'ask';
+      const q = questions[i];
+      $('[data-count]').textContent = `Pregunta ${i + 1} de ${questions.length}`;
+      $('[data-q]').textContent = q.q;
+      root.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k <= i));
+      const box = $('[data-options]');
+      box.innerHTML = '';
+      q.options.forEach((o) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = o.text;
+        b.setAttribute('aria-pressed', String(answers[i] === o.animal));
+        b.addEventListener('click', () => choose(o.animal, b));
+        box.appendChild(b);
+      });
+      $('[data-back]').hidden = i === 0;
+      $<HTMLElement>('[data-q]').focus({ preventScroll: true });
+    }
+
+    function choose(a: AnimalId, b: HTMLButtonElement) {
+      answers[i] = a;
+      b.setAttribute('aria-pressed', 'true');
+      setAccent(animals[a].accent);
+      window.setTimeout(() => {
+        if (i < questions.length - 1) {
+          i++;
+          render();
+        } else showResult();
+      }, 350);
+    }
+
+    function showResult() {
+      const score: Record<string, number> = {};
+      answers.forEach((a) => a && (score[a] = (score[a] ?? 0) + 1));
+      const max = Math.max(...Object.values(score));
+      // empate: gana la última respuesta entre las empatadas
+      const winner = [...answers].reverse().find((a) => a && score[a] === max) as AnimalId;
+      const a = animals[winner];
+      setAccent(a.accent);
+      $('[data-glyph]').innerHTML = a.glyph;
+      $('[data-name]').textContent = a.name;
+      $('[data-quality]').textContent = a.quality;
+      $('[data-text]').textContent = a.text;
+      $('[data-question]').textContent = a.question;
+      $('[data-practice]').textContent = a.practice;
+      $('[data-shared]').hidden = true;
+      root.dataset.state = 'result';
+      root.dataset.animal = a.id;
+      window.scrollTo({ top: 0 });
+      $<HTMLElement>('[data-name]').focus({ preventScroll: true });
+      if (audio.running) audio.strikeBowl();
+    }
+
+    $('[data-begin]').addEventListener('click', () => {
+      i = 0;
+      answers.fill(null);
+      render();
+    });
+    $('[data-back]').addEventListener('click', () => {
+      if (i > 0) {
+        i--;
+        render();
+      }
+    });
+    $('[data-again]').addEventListener('click', () => {
+      i = 0;
+      answers.fill(null);
+      setAccent('#d6b56d');
+      render();
+    });
+    $('[data-share]').addEventListener('click', async () => {
+      const a = animals[root.dataset.animal as AnimalId];
+      const text = `Mi animal de poder hoy es ${a.name}: ${a.quality.toLowerCase()}. Descubre el tuyo en EDHUCO.`;
+      const url = location.origin + '/animal/';
+      try {
+        if (navigator.share) await navigator.share({ title: 'EDHUCO', text, url });
+        else {
+          await navigator.clipboard.writeText(`${text} ${url}`);
+          $('[data-shared]').hidden = false;
+        }
+      } catch {
+        /* compartir cancelado */
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', setup);
+</script>

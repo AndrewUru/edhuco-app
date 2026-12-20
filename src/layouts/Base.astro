@@ -1,0 +1,123 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  scene: 'journey' | 'ritual' | 'quiz';
+  accent?: string;
+}
+const {
+  title = `${site.name} · Viaje inmersivo`,
+  description = 'Un viaje sonoro e inmersivo por el bosque de EDHUCO: animales de poder, tambor, flauta y cuenco.',
+  scene,
+  accent = '#d6b56d',
+} = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/', label: 'Viaje' },
+  { href: '/ritual/', label: 'Ritual' },
+  { href: '/animal/', label: 'Tu animal' },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a100e" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <canvas id="forest" aria-hidden="true" transition:persist="forest"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+
+    <header class="top">
+      <a class="brand" href="/" aria-label={`${site.name}, inicio del viaje`}>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="16" cy="16" r="10" />
+          <path d="M16 2v5M16 25v5M2 16h5M25 16h5" />
+          <path d="M16 10c-3 3-3 9 0 12 3-3 3-9 0-12z" />
+        </svg>
+        {site.name}
+      </a>
+      <nav class="nav" aria-label="Experiencias">
+        {
+          nav.map((n) => (
+            <a href={n.href} aria-current={(n.href.replace(/\/$/, '') || '/') === path ? 'page' : undefined}>
+              {n.label}
+            </a>
+          ))
+        }
+      </nav>
+      <button id="sound" class="sound" type="button" aria-pressed="false">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">Activar sonido</span>
+      </button>
+    </header>
+
+    <main id="contenido" data-scene={scene} data-accent={accent}>
+      <slot />
+    </main>
+
+    <script>
+      import { initForest } from '../lib/forest';
+      import { audio } from '../lib/audio';
+
+      function syncSound() {
+        const btn = document.getElementById('sound');
+        if (!btn) return;
+        const on = audio.running;
+        btn.setAttribute('aria-pressed', String(on));
+        const label = btn.querySelector('.sound-label');
+        if (label) label.textContent = on ? 'Silenciar' : 'Activar sonido';
+      }
+      audio.onChange(syncSound);
+
+      function setup() {
+        const canvas = document.getElementById('forest') as HTMLCanvasElement | null;
+        const main = document.querySelector('main');
+        if (!canvas || !main) return;
+        const forest = initForest(canvas);
+        if (!forest) {
+          document.documentElement.classList.add('no-webgl');
+        } else {
+          forest.setLevelSource(() => audio.level());
+          forest.setMode((main.dataset.scene as 'journey' | 'ritual' | 'quiz') ?? 'journey');
+          forest.setBreath(null);
+        }
+        const accent = main.dataset.accent ?? '#d6b56d';
+        forest?.setAccent(accent);
+        document.documentElement.style.setProperty('--accent', accent);
+
+        document.getElementById('sound')?.addEventListener('click', () => {
+          if (audio.running) audio.allOff();
+          else audio.setLayer('drone', true);
+        });
+        syncSound();
+
+        // aparición de bloques
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('is-in')),
+          { threshold: 0.2 },
+        );
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+        document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+      }
+
+      document.addEventListener('astro:page-load', setup);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,356 @@
+---
+import Base from '../layouts/Base.astro';
+import { phases, totalSeconds } from '../data/ritual';
+
+const minutes = Math.round(totalSeconds / 60);
+---
+
+<Base scene="ritual" title="Ritual sonoro guiado · EDHUCO" description="Un viaje sonoro guiado de unos minutos con respiración, tambor, flauta y cuenco.">
+  <div class="stage" data-ritual data-state="intro">
+    <!-- Introducción -->
+    <section class="view intro" aria-labelledby="ritual-title">
+      <span class="eyebrow">Ritual sonoro · {minutes} minutos</span>
+      <h1 id="ritual-title">Un viaje al centro del círculo</h1>
+      <p>Respiración, tambor de tierra, flauta y cuenco. Una práctica guiada para bajar el ritmo y encontrarte con tu animal de poder.</p>
+      <ul class="prep">
+        <li>Ponte auriculares y busca un lugar tranquilo.</li>
+        <li>Siéntate o túmbate. No lo hagas mientras conduces.</li>
+        <li>Si en algún momento te sientes mal, para y respira con normalidad.</li>
+      </ul>
+      <button class="btn primary big" type="button" data-start>Comenzar el ritual</button>
+      <p class="note">Esta práctica no sustituye un acompañamiento terapéutico.</p>
+    </section>
+
+    <!-- En curso -->
+    <section class="view running" aria-label="Ritual en curso">
+      <ol class="steps" aria-hidden="true">
+        {phases.map((p) => <li data-step={p.id}><span>{p.title}</span></li>)}
+      </ol>
+      <div class="center">
+        <p class="phase-count" data-count></p>
+        <h2 data-title></h2>
+        <p class="breath" data-breath aria-hidden="true"></p>
+        <p class="line" data-line aria-live="polite"></p>
+      </div>
+      <div class="controls">
+        <div class="bar" aria-hidden="true"><span data-bar></span></div>
+        <div class="row">
+          <span class="time" data-time>0:00</span>
+          <div class="buttons">
+            <button class="btn" type="button" data-pause aria-pressed="false">Pausar</button>
+            <button class="btn" type="button" data-next>Siguiente</button>
+            <button class="btn" type="button" data-stop>Terminar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final -->
+    <section class="view done" aria-labelledby="done-title">
+      <span class="eyebrow">Ritual completado</span>
+      <h2 id="done-title">De vuelta en el claro</h2>
+      <label class="journal">
+        <span>Una palabra o frase que quieras recordar</span>
+        <textarea rows="3" data-journal placeholder="Escribe aquí… (se guarda solo en este dispositivo)"></textarea>
+      </label>
+      <div class="actions">
+        <a class="btn primary" href="/animal/">Descubre tu animal</a>
+        <button class="btn" type="button" data-restart>Repetir el ritual</button>
+        <a class="btn" href="/">Volver al bosque</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .stage {
+    min-height: 100svh;
+    display: grid;
+    padding: 8.5rem clamp(1.25rem, 6vw, 4rem) max(1.5rem, env(safe-area-inset-bottom));
+  }
+  .view { display: none; }
+  [data-state='intro'] .intro,
+  [data-state='done'] .done { display: grid; align-content: center; gap: 1.1rem; max-width: 34rem; margin: 0 auto; width: 100%; }
+  [data-state='running'] .running { display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; width: 100%; }
+
+  h1 { font-size: clamp(2.8rem, 10vw, 4.6rem); }
+  h2 { font-size: clamp(2.4rem, 9vw, 4rem); }
+  .intro > p:not(.note) { color: var(--muted); font-size: 1.05rem; }
+  .intro, .done {
+    padding: 1.6rem;
+    border-radius: 28px;
+    background: radial-gradient(ellipse at 40% 45%, rgba(8, 13, 11, 0.78), rgba(8, 13, 11, 0.35) 80%);
+  }
+  .prep {
+    margin: 0;
+    padding: 1rem 1.2rem;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(8, 13, 11, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .prep li::before { content: '✦'; color: var(--accent); margin-right: 0.6rem; font-size: 0.7rem; }
+  .big { min-height: 56px; font-size: 1.05rem; justify-self: start; }
+
+  .steps {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    gap: 0.35rem;
+    width: 100%;
+    max-width: 34rem;
+  }
+  .steps li { flex: 1; display: grid; gap: 0.35rem; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); text-align: center; }
+  .steps li::before { content: ''; height: 2px; border-radius: 2px; background: var(--line); transition: background 0.6s; }
+  .steps li.past::before { background: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .steps li.now::before { background: var(--accent); }
+  .steps li.now { color: var(--ink); }
+  @media (max-width: 520px) { .steps li span { display: none; } }
+
+  .center {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 0.8rem;
+    max-width: 30rem;
+    margin: 0 auto;
+    text-shadow: 0 2px 18px rgba(5, 9, 8, 0.9);
+  }
+  .phase-count { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); }
+  .breath { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--accent); min-height: 1.6em; }
+  .line { font-family: var(--serif); font-size: clamp(1.5rem, 5.5vw, 2rem); line-height: 1.25; min-height: 3.8em; transition: opacity 0.8s; }
+  .line.fade { opacity: 0; }
+
+  .controls { display: grid; gap: 0.8rem; max-width: 34rem; width: 100%; margin: 0 auto; }
+  .bar { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s linear; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+  .time { font-variant-numeric: tabular-nums; color: var(--soft); font-size: 0.85rem; }
+  .buttons { display: flex; gap: 0.5rem; }
+  .buttons .btn { min-height: 44px; padding: 0.55rem 1rem; font-size: 0.85rem; }
+
+  .journal { display: grid; gap: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+  textarea {
+    font: inherit;
+    color: var(--ink);
+    background: rgba(8, 13, 11, 0.6);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 0.9rem 1rem;
+    resize: vertical;
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+</style>
+
+<script>
+  import { getForest } from '../lib/forest';
+  import { audio, type Layer } from '../lib/audio';
+  import { breathValue, BREATH_IN, BREATH_OUT } from '../lib/forest';
+  import { phases, totalSeconds } from '../data/ritual';
+
+  const ALL: Layer[] = ['drone', 'drum', 'flute', 'bowl'];
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const store = {
+    get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } },
+  };
+
+  function setup() {
+    const root = document.querySelector<HTMLElement>('[data-ritual]');
+    if (!root) return;
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const forest = getForest();
+
+    // ?escala=0.1 acelera el ritual para pruebas
+    const scale = Number(new URLSearchParams(location.search).get('escala')) || 1;
+
+    let phaseIndex = -1;
+    let phaseStart = 0; // ms de reloj activo
+    let elapsedBefore = 0; // segundos de fases anteriores
+    let activeMs = 0;
+    let lastTick = 0;
+    let paused = false;
+    let lineIndex = -1;
+    let timer: number | undefined;
+    let raf = 0;
+    let breathStart: number | null = null;
+    let wakeLock: { release(): Promise<void> } | null = null;
+
+    const dur = (i: number) => phases[i].seconds * scale * 1000;
+
+    function setState(s: 'intro' | 'running' | 'done') {
+      root.dataset.state = s;
+      window.scrollTo({ top: 0 });
+    }
+
+    function applyPhase(i: number) {
+      const ph = phases[i];
+      phaseIndex = i;
+      phaseStart = activeMs;
+      lineIndex = -1;
+      if (ph.drumBpm) audio.setDrumBpm(ph.drumBpm, !audio.layers.drum);
+      ALL.forEach((l) => audio.setLayer(l, ph.layers.includes(l)));
+      if (i > 0) audio.strikeBowl(i === phases.length - 1 ? 146.83 : 196);
+      breathStart = ph.breath ? performance.now() : null;
+      forest?.setBreath(breathStart);
+      forest?.setAccent(ph.accent);
+      document.documentElement.style.setProperty('--accent', ph.accent);
+
+      $('[data-count]').textContent = `Fase ${i + 1} de ${phases.length}`;
+      $('[data-title]').textContent = ph.title;
+      root.querySelectorAll<HTMLElement>('[data-step]').forEach((el, k) => {
+        el.classList.toggle('past', k < i);
+        el.classList.toggle('now', k === i);
+      });
+    }
+
+    function showLine(text: string) {
+      const el = $('[data-line]');
+      el.classList.add('fade');
+      window.setTimeout(() => {
+        el.textContent = text;
+        el.classList.remove('fade');
+      }, 500);
+    }
+
+    function tick() {
+      const now = performance.now();
+      if (!paused) activeMs += now - lastTick;
+      lastTick = now;
+      const ph = phases[phaseIndex];
+      const inPhase = activeMs - phaseStart;
+
+      // texto de guía
+      const li = Math.min(ph.lines.length - 1, Math.floor((inPhase / dur(phaseIndex)) * ph.lines.length));
+      if (li !== lineIndex) {
+        lineIndex = li;
+        showLine(ph.lines[li]);
+      }
+
+      // el tambor se va apagando en el cierre del regreso
+      if (ph.id === 'regreso' && inPhase > dur(phaseIndex) * 0.7) audio.setLayer('drum', false);
+
+      const total = elapsedBefore + inPhase / 1000 / scale;
+      $('[data-time]').textContent = `${fmt(total)} / ${fmt(totalSeconds)}`;
+      $<HTMLElement>('[data-bar]').style.width = `${Math.min(100, (total / totalSeconds) * 100)}%`;
+
+      if (inPhase >= dur(phaseIndex)) next();
+    }
+
+    function breathLoop() {
+      raf = requestAnimationFrame(breathLoop);
+      const el = $('[data-breath]');
+      if (breathStart === null) {
+        el.textContent = '';
+        return;
+      }
+      const t = (performance.now() - breathStart) % (BREATH_IN + BREATH_OUT);
+      el.textContent = t < BREATH_IN ? 'Inhala…' : 'Exhala…';
+      el.style.opacity = String(0.45 + breathValue(breathStart) * 0.55);
+    }
+
+    async function lockScreen() {
+      try {
+        const nav = navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } };
+        wakeLock = (await nav.wakeLock?.request('screen')) ?? null;
+      } catch {
+        wakeLock = null;
+      }
+    }
+
+    function start() {
+      audio.ensure();
+      activeMs = 0;
+      elapsedBefore = 0;
+      paused = false;
+      lastTick = performance.now();
+      setPauseUI();
+      setState('running');
+      applyPhase(0);
+      clearInterval(timer);
+      timer = window.setInterval(tick, 200);
+      cancelAnimationFrame(raf);
+      breathLoop();
+      void lockScreen();
+    }
+
+    function next() {
+      elapsedBefore += phases[phaseIndex].seconds;
+      if (phaseIndex + 1 >= phases.length) return finish();
+      applyPhase(phaseIndex + 1);
+    }
+
+    function stopAll() {
+      clearInterval(timer);
+      cancelAnimationFrame(raf);
+      breathStart = null;
+      forest?.setBreath(null);
+      void wakeLock?.release().catch(() => {});
+      wakeLock = null;
+    }
+
+    function finish() {
+      stopAll();
+      ALL.forEach((l) => audio.setLayer(l, false));
+      audio.strikeBowl(146.83);
+      forest?.setAccent('#d6b56d');
+      document.documentElement.style.setProperty('--accent', '#d6b56d');
+      setState('done');
+      const j = $<HTMLTextAreaElement>('[data-journal]');
+      j.value = store.get('edhuco:diario') ?? '';
+    }
+
+    function setPauseUI() {
+      const b = $('[data-pause]');
+      b.textContent = paused ? 'Continuar' : 'Pausar';
+      b.setAttribute('aria-pressed', String(paused));
+    }
+
+    let savedLayers: Layer[] = [];
+    $('[data-start]').addEventListener('click', start);
+    $('[data-restart]').addEventListener('click', start);
+    $('[data-next]').addEventListener('click', () => next());
+    $('[data-stop]').addEventListener('click', finish);
+    $('[data-pause]').addEventListener('click', () => {
+      paused = !paused;
+      if (paused) {
+        savedLayers = ALL.filter((l) => audio.layers[l]);
+        ALL.forEach((l) => audio.setLayer(l, false));
+      } else {
+        savedLayers.forEach((l) => audio.setLayer(l, true));
+      }
+      setPauseUI();
+    });
+    $<HTMLTextAreaElement>('[data-journal]').addEventListener('input', (e) =>
+      store.set('edhuco:diario', (e.target as HTMLTextAreaElement).value),
+    );
+
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && root.dataset.state === 'running') void lockScreen();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        if (root.dataset.state === 'running') {
+          (['drum', 'flute', 'bowl'] as Layer[]).forEach((l) => audio.setLayer(l, false));
+        }
+        stopAll();
+        document.removeEventListener('visibilitychange', onVisible);
+      },
+      { once: true },
+    );
+  }
+
+  document.addEventListener('astro:page-load', setup);
+</script>
