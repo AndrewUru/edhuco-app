@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import deck from '../data/cards.json';
+import '../styles/oracle.css';
+---
+<Base scene="quiz" title="Oráculo de 53 animales de poder · EDHUCO" description="Respira, elige una de las 53 cartas y descubre una pregunta y una práctica para tu día.">
+  <div id="oracle">
+    <section class="draw">
+      <div class="welcome">
+        <span class="eyebrow">Oráculo · 53 cartas</span>
+        <h1>Animales de poder</h1>
+        <div class="breathing">
+          <div class="amulet" aria-hidden="true"><img src="/reverso.svg" alt="" width="110" height="156" /></div>
+          <p role="status" id="guide">Piensa en una pregunta. Regálate una respiración.</p>
+          <div class="actions">
+            <button type="button" class="btn primary" id="breathe">Iniciar respiración</button>
+            <button type="button" class="btn" id="skip">Ir a las cartas</button>
+          </div>
+          <p class="hint">Activa el sonido si quieres escuchar el paisaje de tu carta.</p>
+        </div>
+      </div>
+      <div class="table" hidden>
+        <p id="choice" tabindex="-1">Elige una carta</p>
+        <div id="spread" role="group" aria-label="53 cartas boca abajo"></div>
+        <div class="actions">
+          <button class="btn" id="random">Elegir al azar</button>
+          <button class="btn" id="mix">Barajar</button>
+        </div>
+        <span id="shuffled" class="sr-oracle" role="status"></span>
+      </div>
+      <div class="way"><a href="#coleccion">Ver las 53 cartas ↓</a><a href="/animal/">Test de tres animales →</a></div>
+    </section>
+    <section id="coleccion">
+      <span class="eyebrow">La colección</span>
+      <h2>Explora la baraja</h2>
+      <p>Las cualidades principales siguen el orden de la baraja de referencia. Los términos laterales son aproximados. Las lecturas y prácticas son interpretaciones simbólicas de EDHUCO.</p>
+      <label>Buscar por animal o cualidad
+        <input type="search" id="find-card" placeholder="Ej. cóndor, atención…" autocomplete="off" />
+      </label>
+      <p id="count" role="status">53 cartas</p>
+      <div class="catalog">
+        {deck.map(c => <button type="button" data-card={c.id}>
+          <img loading="lazy" decoding="async" src={c.photo} alt="" width="320" height="260"/>
+          <span>{String(c.id).padStart(2,'0')} · {c.quality}</span><strong>{c.name}</strong>
+        </button>)}
+      </div>
+    </section>
+    <dialog aria-labelledby="animal-title" id="reading">
+      <div class="sheet">
+        <button type="button" class="close" aria-label="Cerrar carta" autofocus>×</button>
+        <div class="portrait">
+          <img id="portrait" alt="" />
+          <div class="byline"><a id="origin" target="_blank" rel="noopener"></a> · <a id="licence" target="_blank" rel="noopener"></a></div>
+        </div>
+        <div class="words">
+          <span class="eyebrow" id="number"></span>
+          <h2 id="animal-title"></h2>
+          <p class="virtue" id="quality"></p>
+          <p id="sides"></p>
+          <blockquote id="message"></blockquote>
+          <p id="meaning"></p>
+          <div class="pair"><div><h3>Luz</h3><p id="light"></p></div><div><h3>Sombra</h3><p id="shadow"></p></div></div>
+          <h3>Para contemplar</h3><p id="question"></p>
+          <h3>Práctica de integración</h3><p id="practice"></p>
+          <button type="button" class="btn" id="listen"></button>
+          <p class="hint">Composición sonora inspirada en el animal y su hábitat.</p>
+          <div class="actions">
+            <button class="btn primary" id="save">Guardar .txt</button>
+            <button class="btn" id="share">Compartir</button>
+            <button class="btn" id="again">Otra carta</button>
+          </div>
+          <p id="notice" role="status"></p>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</Base>
+<script>
+  import { initOracle } from '../lib/oracle';
+  document.addEventListener('astro:page-load', initOracle);
+</script>

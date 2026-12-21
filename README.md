@@ -6,6 +6,7 @@ Un viaje sonoro e inmersivo por el bosque de EDHUCO. Hecho con **Astro 5** y **T
 | --- | --- |
 | `/` | **Viaje por scroll en 3D**: la cámara recorre un sendero (el bosque, el jaguar, el vuelo del cóndor, la serpiente a ras de suelo, el pulso y el claro). Incluye las capas de sonido: tambor, flauta y cuenco. |
 | `/ritual/` | **Ritual sonoro guiado** de unos 8 minutos en 6 fases. El círculo respira contigo y late con el sonido. Mantiene la pantalla encendida y permite guardar, recuperar o borrar una nota en el navegador. |
+| `/oraculo/` | Baraja tridimensional con 53 cartas, práctica de respiración, colección y mensajes descargables. |
 | `/animal/` | **Elige tu animal**: un test de 5 preguntas que te da tu animal, una pregunta para el diario y una práctica de un minuto. |
 | `/aviso-legal/`, `/privacidad/`, `/cookies/` | Información legal, tratamiento de datos y borrado del diario local. |
 
@@ -48,3 +49,9 @@ El dominio principal no se toca: solo se añade el registro `app`.
 - El sonido se sintetiza en el navegador, sin archivos. En iPhone, si el interruptor de silencio está activado, puede no oírse.
 - Respeta `prefers-reduced-motion` y, si el dispositivo no tiene WebGL, muestra un fondo degradado en lugar de la escena 3D.
 - Para usar grabaciones reales de Kiron (voz, tambor), basta con añadir archivos a `public/audio/` y reproducirlos desde `audio.ts`.
+
+## Oráculo
+
+Las 53 fichas se editan en `src/data/cards.json`. Mantén los identificadores estables para conservar los enlaces `/oraculo/#carta-27`. Las cualidades laterales se interpretaron a partir de una foto con texto pequeño y están pendientes de cotejo. Los textos son originales. Cada ficha incluye la fuente de Wikimedia Commons, el autor y la licencia de su fotografía, convertida a WebP. Los motivos de `src/lib/habitat.ts` son composiciones sintéticas con Web Audio.
+
+Ejecuta `node --test tests/oracle.test.mjs` y `npm run build` para comprobar los datos y el sitio.

@@ -1,0 +1,64 @@
+#oracle { background:linear-gradient(180deg,#07141165,#08130fe3 88svh,#08130f); color:var(--ink); }
+#oracle [hidden] {display:none!important}
+#oracle .draw {padding:8.6rem 3% 3rem; text-align:center; min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center}
+#oracle h1 {font-size:clamp(3.2rem,7vw,6.6rem); margin:.6rem 0 1.4rem}
+#oracle .actions,#oracle .way {display:flex; gap:.7rem; flex-wrap:wrap; justify-content:center}
+#oracle .way {margin-top:1.55rem;gap:1.25rem;font-size:.86rem;color:var(--ink);text-underline-offset:.3rem}
+#oracle button {cursor:pointer; font-family:inherit}
+#oracle .amulet {height:188px; width:188px; margin:2rem auto; position:relative;display:grid;place-items:center}
+#oracle .amulet::before,#oracle .amulet::after {content:"";position:absolute;inset:0;border:1px solid var(--line);border-radius:50%;box-shadow:0 0 48px #c79d4a20}
+#oracle .amulet::after {inset:-9px;border-style:dashed}
+#oracle .amulet img {transform:rotate(-7deg);box-shadow:0 15px 32px #0008;border-radius:10px}
+#oracle .amulet img:hover {transform:rotate(0)}
+#guide,#choice {font:500 clamp(1.5rem,3vw,2rem)/1.2 var(--serif);margin:1rem auto 1.4rem;max-width:29ch}
+#oracle .hint,#notice {font-size:.8rem;margin:.9rem 0;color:var(--muted)}
+#oracle .table {width:min(100%,960px)}
+#oracle .dealing {padding-top:7.6rem}
+#oracle .dealing h1 {display:none}
+#oracle #choice {margin:.3rem auto}
+#spread {width:100%;height:clamp(390px,58svh,610px);position:relative;margin:0 auto 1rem}
+#spread button {left:0;top:0;border:none;background:transparent;padding:0;pointer-events:auto;touch-action:manipulation}
+#spread img {display:block;width:100%;height:100%;pointer-events:none;transition:filter .25s}
+#spread button:hover img,#spread button:focus-visible img {filter:brightness(1.5) drop-shadow(0 0 6px #ebce8099)}
+#oracle .sr-oracle {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#coleccion {width:min(90%,1120px);margin:auto;padding:3rem 0 6rem;scroll-margin-top:6rem;border-top:1px solid var(--line)}
+#oracle h2 {font-size:clamp(2.6rem,6vw,4.7rem);margin:.55rem 0}
+#coleccion>p {font-size:.9rem;color:var(--muted);max-width:68ch}
+#coleccion label {display:block;margin:1.5rem 0 .4rem;color:var(--gold);font-size:.85rem}
+#find-card {display:block;width:min(100%,28rem);border:1px solid var(--line);background:#10221c;padding:.8rem 1rem;border-radius:12px;color:var(--ink);font-size:1rem;margin-top:.4rem}
+#oracle .catalog {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,42%),1fr));gap:clamp(.65rem,2vw,1.3rem);margin-top:1rem}
+#oracle .catalog button {background:#0e211b;color:inherit;text-align:left;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;padding:0 0 .9rem}
+#oracle .catalog button:hover {border-color:var(--gold)}
+#oracle .catalog img {width:100%;height:auto;aspect-ratio:1.2;object-fit:cover}
+#oracle .catalog span {font-size:.75rem;color:var(--gold);margin:.8rem .7rem .22rem}
+#oracle .catalog strong {font:500 clamp(1.26rem,2.4vw,1.62rem)/1.05 var(--serif);margin:0 .7rem}
+html:has(#reading[open]) {overflow:hidden}
+#reading {width:min(94vw,1060px);max-width:none;max-height:91svh;padding:0;background:#0d1d18;color:var(--ink);border:1px solid #9a8050;border-radius:20px;overscroll-behavior:contain}
+#reading::backdrop {background:#030908ce;backdrop-filter:blur(8px)}
+#reading .sheet {display:grid;grid-template-columns:45% 55%}
+#reading .close {position:sticky;top:.7rem;margin:.7rem .7rem -3.4rem auto;z-index:3;grid-column:1/-1;width:2.6rem;height:2.6rem;border:1px solid var(--line);border-radius:50%;background:#08130fea;color:var(--ink);font-size:1.7rem;line-height:1}
+#reading .portrait {align-self:start;position:sticky;top:0;background:#07130f}
+#portrait {width:100%;height:min(68svh,600px);display:block;object-fit:contain;max-height:74svh}
+#reading .byline {padding:1rem;font-size:.73rem;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+#reading .words {padding:clamp(1.15rem,3vw,2.3rem);font-size:.92rem}
+#reading h2 {font-size:clamp(2.7rem,5vw,4.2rem)}
+#reading .virtue {font:italic 500 1.85rem/1.1 var(--serif);color:var(--gold)}
+#sides {font-size:.82rem;margin-top:.5rem;color:var(--muted)}
+#reading blockquote {font:500 1.65rem/1.16 var(--serif);margin:1.4rem 0;padding-left:1rem;border-left:1px solid var(--gold)}
+#reading h3 {font:600 .74rem var(--sans);text-transform:uppercase;letter-spacing:.11em;color:var(--gold);margin:1.3rem 0 .35rem}
+#reading .pair {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#reading .actions {justify-content:start}
+#reading .btn {padding:.6rem .9rem;min-height:44px;font-size:.84rem}
+#listen {margin-top:1.4rem}
+@media(max-width:740px){
+ #oracle .draw {padding-top:8.6rem}
+ #oracle .way {gap:.75rem;font-size:.8rem}
+ #spread {height:clamp(446px,62svh,630px)}
+ #reading .sheet {display:block}
+ #reading .portrait {position:static}
+ #portrait {height:32svh;background:#06100d}
+ #reading .close {display:block}
+ #reading .byline {padding:.5rem .95rem}
+ #oracle .actions .btn {font-size:.85rem;padding:.65rem .85rem}
+}
+@media(prefers-reduced-motion:reduce){#spread img {transition:none}}
