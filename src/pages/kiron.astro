@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+
+const whatsapp = 'https://wa.me/34620472786';
+const services = [
+  ['Sesiones individuales', 'Kiron acompaña procesos personales con escucha, prácticas chamánicas, sonido y exploración de patrones emocionales. Puedes contarle qué te trae a la sesión antes de elegir una propuesta.', whatsapp, 'Consultar una sesión'],
+  ['Meditación y gestión emocional', 'Prácticas de atención y observación de las emociones para grupos, centros educativos, asociaciones y equipos de trabajo.', whatsapp, 'Proponer un encuentro'],
+  ['Sonidos ancestrales', 'Conciertos meditativos con gongs, cuencos tibetanos y de cuarzo, flauta nativa y tambores. También puedes solicitar acompañamiento musical para una actividad o formarte en sonoterapia.', 'https://edhuco.com/sonido/', 'Explorar el sonido'],
+  ['Chamanismo y arte ritual', 'Viajes chamánicos, ceremonias y talleres inspirados en la cosmovisión andina. También hay encuentros de grupo y retiros para profundizar en la práctica.', 'https://edhuco.com/chamanismo/', 'Conocer los encuentros'],
+  ['Guitarra consciente', 'Clases que combinan técnica musical y atención plena. Al tocar, aprendes a escuchar el ritmo, observar cómo respiras y expresar lo que sientes.', 'https://edhuco.com/guitarra/', 'Descubrir las clases'],
+  ['Recursos gratuitos', 'Crea tu cuenta en la web de EDHUCO para acceder a audios, enseñanzas y ejercicios que puedes practicar en casa.', 'https://edhuco.com/login/', 'Acceder a EDHUCO'],
+];
+const topics = ['Historia familiar y arquetipos', 'Creencias y relatos personales', 'Símbolos, emociones y ceremonias', 'Energía, movimiento y palabra', 'Madre Tierra y espacio sagrado', 'Amor, reciprocidad y bien común'];
+---
+<Base scene="quiz" title="Kiron · Servicios, formación y contacto | EDHUCO" description="Conoce a Germán Ríos, Kiron. Sesiones, conciertos, meditación, guitarra y formación en desarrollo humano consciente en Valencia y online.">
+  <div class="guide">
+    <article>
+      <section class="intro">
+        <div>
+          <span class="eyebrow">Germán Ríos</span>
+          <h1>Kiron</h1>
+          <p class="lead">Músico, sonoterapeuta y facilitador de EDHUCO.</p>
+          <nav aria-label="En esta página">
+            <a href="#servicios">Servicios</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a>
+          </nav>
+          <p>En EDHUCO, Kiron acompaña a personas y grupos a explorar su historia, sus emociones y su manera de relacionarse. A veces el punto de partida es una conversación. Otras, el sonido de un cuenco o el pulso de un tambor.</p>
+          <p>La comunidad Q’ero lo inició en el chamanismo andino. Después amplió su formación en terapia transpersonal, prácticas chamánicas, meditación y gestión emocional.</p>
+          <p>Es guitarrista de grado medio y se ha especializado en sonoterapia, cuencoterapia y sonidos ancestrales. En sus encuentros combina la escucha musical con la práctica ritual.</p>
+        </div>
+        <figure><img src="/kiron-flauta.webp" alt="Kiron toca la flauta en la montaña" /></figure>
+      </section>
+      <section id="servicios">
+        <span class="eyebrow">Servicios</span>
+        <h2>Sesiones y encuentros</h2>
+        {services.map(([name, text, href, action], i) => (
+          <details open={i === 0}>
+            <summary><small>0{i + 1}</small>{name}</summary>
+            <div class="copy"><p>{text}</p><a href={href}>{action} ↗</a></div>
+          </details>
+        ))}
+      </section>
+      <section id="formacion">
+        <span class="eyebrow">Formación · 4.ª edición</span>
+        <h2>Enseñanza para un Desarrollo Humano Consciente</h2>
+        <div class="course">
+          <div>
+            <p>Durante nueve meses, Kiron guía un proceso de autoindagación basado en la cosmovisión andina. El recorrido se organiza en seis módulos.</p>
+            <ol>{topics.map(topic => <li>{topic}</li>)}</ol>
+            <p>Incluye ejercicios semanales, material en PDF, grabaciones de las clases, acompañamiento individual y apoyo por chat.</p>
+          </div>
+          <aside>
+            <img src="/kiron.webp" loading="lazy" alt="Germán Ríos durante una clase" width="1200" height="1204" />
+            <h3>Edición 2026–2027</h3>
+            <p>Comenzó el 2 de noviembre de 2026.<br/>Lunes de 18:30 a 20:30, hora peninsular española.</p>
+            <p><strong>Presencial</strong> · Herbes Alicia, Carrer Major, 57, Riba-roja de Túria, Valencia.</p>
+            <p><strong>Online</strong> · En directo por Zoom.</p>
+            <a href="https://formacion-2026.subscribepage.io/">Ver el programa completo ↗</a>
+          </aside>
+        </div>
+      </section>
+      <section id="contacto">
+        <span class="eyebrow">Contacto · Valencia, España</span>
+        <h2>Habla con Kiron</h2>
+        <p>Si quieres reservar una sesión, organizar un taller o consultar precios y próximas fechas, escríbele directamente.</p>
+        <nav aria-label="Contacto directo">
+          <a class="btn primary" href={whatsapp}>WhatsApp · +34 620 472 786</a>
+          <a href="mailto:kironsonido@gmail.com">kironsonido@gmail.com</a>
+        </nav>
+        <nav aria-label="Canales de EDHUCO">
+          <a href="https://www.instagram.com/edhuco_kiron/">Instagram ↗</a>
+          <a href="https://www.youtube.com/@EDHUCO">YouTube ↗</a>
+          <a href="https://edhuco.com/">edhuco.com ↗</a>
+        </nav>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .guide { background: linear-gradient(110deg,#08100ef0,#08100eab); }
+  article { width: min(88%, 1120px); margin: auto; padding: 9rem 0 6rem; }
+  section { scroll-margin-top: 9rem; }
+  section + section { margin-top: clamp(3rem,7vw,6rem); border-top: 1px solid var(--line); padding-top: 2rem; }
+  .intro,.course { display:grid; grid-template-columns: 1.15fr 1fr; gap: 6%; align-items: center; }
+  figure { margin: 0; }
+  img { width: 100%; display:block; object-fit:cover; }
+  figure img { aspect-ratio: 4/5; object-position: 70% center; border-radius: 50% 50% 1rem 1rem; }
+  h1 { font-size:clamp(5rem,10vw,9rem); }
+  h2 { font-size:clamp(2.6rem,6vw,4.7rem); max-width: 21ch; margin: .7rem 0 2rem; }
+  h3,.lead { font: 500 1.75rem/1.12 var(--serif); color:var(--ink); }
+  p,li { color:var(--muted); line-height:1.75; max-width:60ch; }
+  p + p, aside p { margin-top:1rem; }
+  nav { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.25rem; margin:1.6rem 0; }
+  a:not(.btn) { color:var(--gold); text-underline-offset:.3rem; }
+  details { border-top:1px solid var(--line); }
+  summary { display:flex; align-items:center; gap:1rem; padding:1.25rem 0; cursor:pointer; font:500 clamp(1.45rem,3vw,2.1rem)/1.15 var(--serif); list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  small,summary::after { color:var(--gold); font: .85rem var(--sans); }
+  summary::after { content:'+'; margin-left:auto; font-size:1.45rem; }
+  details[open] summary::after { content:'−'; }
+  .copy { padding:0 0 1.5rem 2.2rem; }
+  .copy a,aside a { display:inline-block; margin-top:.85rem; }
+  aside { padding:1.4rem; border:1px solid var(--line); background:#101f19cc; border-radius:1rem; }
+  aside img { float:right; width:4.4rem; height:4.4rem; border-radius:50%; margin:0 0 .7rem .75rem; }
+  li::marker { color:var(--gold); }
+  @media(max-width:800px) {
+    .intro,.course { grid-template-columns:1fr; gap:1.6rem; }
+    figure { grid-row:1; }
+    figure img { aspect-ratio: 2/1; border-radius: 9rem 9rem .5rem .5rem; object-position:center 42%; }
+    nav { gap:.8rem; font-size:.9rem; }
+    .copy { padding-left:0; }
+  }
+</style>

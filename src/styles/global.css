@@ -262,3 +262,12 @@ main {
   .sound[aria-pressed='true'] .bars i { animation: none; height: 70%; }
   html { scroll-behavior: auto; }
 }
+
+@media (max-width: 899px) {
+  .nav { gap: .1rem; }
+  .nav a { padding-inline: clamp(.38rem, 2.2vw, .8rem); font-size: .79rem; white-space: nowrap; }
+}
+.top:has(a[href="/kiron/"][aria-current]) {
+  background: linear-gradient(#080e0bee 78%, transparent);
+  padding-bottom: 1.6rem;
+}
