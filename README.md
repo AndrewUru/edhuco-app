@@ -5,8 +5,9 @@ Un viaje sonoro e inmersivo por el bosque de EDHUCO. Hecho con **Astro 5** y **T
 | Ruta | Experiencia |
 | --- | --- |
 | `/` | **Viaje por scroll en 3D**: la cámara recorre un sendero (el bosque, el jaguar, el vuelo del cóndor, la serpiente a ras de suelo, el pulso y el claro). Incluye las capas de sonido: tambor, flauta y cuenco. |
-| `/ritual/` | **Ritual sonoro guiado** de unos 8 minutos en 6 fases. El círculo respira contigo y late con el sonido. Mantiene la pantalla encendida y guarda un diario en el dispositivo. |
+| `/ritual/` | **Ritual sonoro guiado** de unos 8 minutos en 6 fases. El círculo respira contigo y late con el sonido. Mantiene la pantalla encendida y permite guardar, recuperar o borrar una nota en el navegador. |
 | `/animal/` | **Elige tu animal**: un test de 5 preguntas que te da tu animal, una pregunta para el diario y una práctica de un minuto. |
+| `/aviso-legal/`, `/privacidad/`, `/cookies/` | Información legal, tratamiento de datos y borrado del diario local. |
 
 La escena 3D y el sonido siguen activos al cambiar de página (View Transitions).
 

@@ -1,4 +1,5 @@
 ---
+import JournalControls from '../components/JournalControls.astro';
 import Base from '../layouts/Base.astro';
 import { phases, totalSeconds } from '../data/ritual';
 
@@ -51,8 +52,9 @@ const minutes = Math.round(totalSeconds / 60);
       <h2 id="done-title">De vuelta en el claro</h2>
       <label class="journal">
         <span>Una palabra o frase que quieras recordar</span>
-        <textarea rows="3" data-journal placeholder="Escribe aquí… (se guarda solo en este dispositivo)"></textarea>
+        <textarea rows="3" data-journal autocomplete="off" spellcheck="false" placeholder="Escribe aquí…"></textarea>
       </label>
+      <JournalControls editor />
       <div class="actions">
         <a class="btn primary" href="/animal/">Descubre tu animal</a>
         <button class="btn" type="button" data-restart>Repetir el ritual</button>
@@ -159,11 +161,6 @@ const minutes = Math.round(totalSeconds / 60);
 
   const ALL: Layer[] = ['drone', 'drum', 'flute', 'bowl'];
   const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  const store = {
-    get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
-    set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } },
-  };
-
   function setup() {
     const root = document.querySelector<HTMLElement>('[data-ritual]');
     if (!root) return;
@@ -305,8 +302,6 @@ const minutes = Math.round(totalSeconds / 60);
       forest?.setAccent('#d6b56d');
       document.documentElement.style.setProperty('--accent', '#d6b56d');
       setState('done');
-      const j = $<HTMLTextAreaElement>('[data-journal]');
-      j.value = store.get('edhuco:diario') ?? '';
     }
 
     function setPauseUI() {
@@ -330,10 +325,6 @@ const minutes = Math.round(totalSeconds / 60);
       }
       setPauseUI();
     });
-    $<HTMLTextAreaElement>('[data-journal]').addEventListener('input', (e) =>
-      store.set('edhuco:diario', (e.target as HTMLTextAreaElement).value),
-    );
-
     const onVisible = () => {
       if (document.visibilityState === 'visible' && root.dataset.state === 'running') void lockScreen();
     };

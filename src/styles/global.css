@@ -271,3 +271,12 @@ main {
   background: linear-gradient(#080e0bee 78%, transparent);
   padding-bottom: 1.6rem;
 }
+
+.legal-footer {
+  position: relative; z-index: 2; background: #080e0df5; border-top: 1px solid var(--line);
+  padding: 1rem 5% max(1.6rem, env(safe-area-inset-bottom)); text-align: center;
+  font-size: .82rem; color: var(--muted);
+}
+.legal-footer nav { display:flex; flex-wrap:wrap; justify-content:center; gap:0 1.4rem; }
+.legal-footer a { padding:.65rem 0; color:var(--ink); text-underline-offset:.25em; }
+.legal-footer a[aria-current],.legal-footer a:hover { color:var(--gold); }

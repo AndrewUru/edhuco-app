@@ -1,0 +1,61 @@
+---
+const { editor = false } = Astro.props;
+---
+<div class="journal-controls" data-note-controls>
+  {editor && <p>Tu nota es temporal. Si la guardas, sustituirá la anterior y cualquiera con acceso a este perfil del navegador podrá leerla. <a href="/cookies/" target="_blank" rel="noopener">Cómo funciona el almacenamiento (otra pestaña)</a></p>}
+  <div class="tools">
+    {editor && <>
+      <button class="btn" type="button" data-save>Guardar en este dispositivo</button>
+      <button class="btn" type="button" data-load>Recuperar nota</button>
+    </>}
+    <button class="btn" type="button" data-delete>Borrar nota guardada</button>
+  </div>
+  <p role="status" aria-live="polite"></p>
+</div>
+
+<style>
+  .journal-controls { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+  .tools { display:flex; flex-wrap:wrap; gap:.55rem; margin:.8rem 0; }
+  button.btn { font-size:.8rem; min-height:44px; padding:.5rem .85rem; }
+  a { text-underline-offset:.2em; }
+  [role=status] { color:var(--ink); }
+</style>
+
+<script>
+  const key = 'edhuco:diario';
+  document.addEventListener('astro:page-load', () => {
+    const controls = document.querySelector<HTMLElement>('[data-note-controls]');
+    if (!controls) return;
+    const field = document.querySelector<HTMLTextAreaElement>('[data-journal]');
+    const status = controls.querySelector<HTMLElement>('[role=status]')!;
+    field?.addEventListener('input', () => { status.textContent = 'Cambios sin guardar.'; });
+    controls.addEventListener('click', event => {
+      const button = (event.target as Element).closest('button');
+      if (!button) return;
+      try {
+        const saved = localStorage.getItem(key);
+        if (button.hasAttribute('data-save') && field) {
+          if (!field.value.trim()) {
+            status.textContent = 'Escribe una nota antes de guardarla.';
+            return;
+          }
+          if (saved && saved !== field.value && !confirm('¿Sustituir la nota guardada por esta?')) return;
+          localStorage.setItem(key, field.value);
+          status.textContent = 'Nota guardada en este navegador.';
+        } else if (saved === null) {
+          status.textContent = 'No hay ninguna nota guardada en este navegador.';
+        } else if (button.hasAttribute('data-load') && field) {
+          if (field.value && field.value !== saved && !confirm('¿Reemplazar el texto actual por la nota guardada?')) return;
+          field.value = saved;
+          status.textContent = 'Nota recuperada.';
+        } else if (button.hasAttribute('data-delete') && confirm('¿Borrar definitivamente la nota guardada en este navegador?')) {
+          localStorage.removeItem(key);
+          if (field?.value === saved) field.value = '';
+          status.textContent = 'Nota guardada eliminada.';
+        }
+      } catch {
+        status.textContent = 'El navegador no ha permitido completar la operación. Revisa los permisos de almacenamiento.';
+      }
+    });
+  });
+</script>
