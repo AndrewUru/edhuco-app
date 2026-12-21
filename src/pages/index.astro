@@ -1,4 +1,5 @@
 ---
+import PhotoCredits from '../components/PhotoCredits.astro';
 import Base from '../layouts/Base.astro';
 import { animals } from '../data/animals';
 import { site } from '../data/site';
@@ -44,7 +45,7 @@ const beasts = [animals.jaguar, animals.condor, animals.serpiente];
         <section class={`chapter beast ${i % 2 ? 'right' : ''}`} data-accent={a.accent} style={`--accent:${a.accent}`}>
           <div class="panel reveal">
             <div class="beast-head">
-              <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true" set:html={a.glyph} />
+              <img class="animal-photo" src={a.photo} width="480" height="480" alt="" />
               <div>
                 <span class="eyebrow">Animal de poder</span>
                 <h2>{a.name}</h2>
@@ -101,6 +102,7 @@ const beasts = [animals.jaguar, animals.condor, animals.serpiente];
             <span>Jaguar, cóndor o serpiente: ¿qué medicina necesitas hoy?</span>
           </a>
         </div>
+        <PhotoCredits />
         {site.mainSiteUrl && (
           <a class="btn" href={site.mainSiteUrl}>{site.mainSiteLabel} →</a>
         )}
@@ -163,7 +165,8 @@ const beasts = [animals.jaguar, animals.condor, animals.serpiente];
   }
 
   .beast-head { display: flex; gap: 1.1rem; align-items: center; }
-  .beast-head .glyph { width: 96px; height: 96px; flex: none; }
+  .beast-head .animal-photo { width: clamp(110px, 12vw, 162px); height: auto; flex: none; }
+  @media (max-width: 620px) { .beast-head { flex-direction: column; align-items: flex-start; } }
   .quality { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--accent); }
   blockquote {
     margin: 0.3rem 0 0;

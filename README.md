@@ -22,7 +22,7 @@ Para probar el ritual en modo rápido, abre `/ritual/?escala=0.1` (dura un 10 %)
 
 ## Qué editar
 
-- `src/data/animals.ts`: textos de los animales, colores, glifos SVG y las preguntas del test
+- `src/data/animals.ts`: textos de los animales, colores, rutas de las fotografías WebP en `public/animales/` y las preguntas del test
 - `src/data/ritual.ts`: fases del ritual, duraciones, capas de sonido y frases guía
 - `src/data/site.ts`: enlace a la web principal (`mainSiteUrl`), que muestra el botón de talleres al final del viaje
 - `src/lib/audio.ts`: síntesis del sonido (bordón, tambor, flauta, cuenco)

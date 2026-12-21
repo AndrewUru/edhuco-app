@@ -1,4 +1,5 @@
 ---
+import PhotoCredits from '../components/PhotoCredits.astro';
 import Base from '../layouts/Base.astro';
 import { animals, quiz } from '../data/animals';
 ---
@@ -15,7 +16,7 @@ import { animals, quiz } from '../data/animals';
       <div class="trio" aria-hidden="true">
         {
           Object.values(animals).map((a) => (
-            <svg class="glyph" viewBox="0 0 120 120" style={`color:${a.accent}`} set:html={a.glyph} />
+            <img class="animal-photo" src={a.photo} width="480" height="480" alt="" />
           ))
         }
       </div>
@@ -31,7 +32,7 @@ import { animals, quiz } from '../data/animals';
     </section>
 
     <section class="view result" aria-live="polite">
-      <div class="emblem"><svg class="glyph" viewBox="0 0 120 120" aria-hidden="true" data-glyph></svg></div>
+      <div class="emblem"><img class="animal-photo" data-photo alt="" width="480" height="480" src={animals.jaguar.photo} /></div>
       <span class="eyebrow">Tu animal de poder</span>
       <h2 data-name tabindex="-1"></h2>
       <p class="quality" data-quality></p>
@@ -48,6 +49,7 @@ import { animals, quiz } from '../data/animals';
       </div>
       <p class="note" data-shared hidden>Enlace copiado.</p>
     </section>
+    <PhotoCredits />
   </div>
 </Base>
 
@@ -67,7 +69,7 @@ import { animals, quiz } from '../data/animals';
   h2 { font-size: clamp(2.2rem, 8vw, 3.4rem); outline: none; }
   .intro > p { color: var(--muted); font-size: 1.05rem; }
   .trio { display: flex; gap: 1rem; margin: 0.5rem 0; }
-  .trio .glyph { width: 76px; height: 76px; }
+  .trio .animal-photo { width: min(21vw, 104px); height: min(21vw, 104px); }
   .big { min-height: 56px; font-size: 1.05rem; justify-self: start; }
 
   .dots { display: flex; gap: 0.4rem; }
@@ -177,7 +179,7 @@ import { animals, quiz } from '../data/animals';
       const winner = [...answers].reverse().find((a) => a && score[a] === max) as AnimalId;
       const a = animals[winner];
       setAccent(a.accent);
-      $('[data-glyph]').innerHTML = a.glyph;
+      $<HTMLImageElement>('[data-photo]').src = a.photo;
       $('[data-name]').textContent = a.name;
       $('[data-quality]').textContent = a.quality;
       $('[data-text]').textContent = a.text;
