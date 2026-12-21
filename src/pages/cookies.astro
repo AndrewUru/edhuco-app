@@ -1,0 +1,17 @@
+---
+import Legal from '../layouts/Legal.astro';
+import JournalControls from '../components/JournalControls.astro';
+---
+<Legal title="Cookies y almacenamiento" description="Qué guarda la app de EDHUCO y cómo eliminar la nota del diario de este navegador.">
+  <p>La app funciona sin cookies de publicidad, analítica o personalización. Puedes recorrer el bosque, hacer el test y escuchar el ritual sin guardar una nota.</p>
+  <h2>Tu diario, en este navegador</h2>
+  <p>Al terminar el ritual puedes escribir una nota temporal. Solo si pulsas «Guardar en este dispositivo» se conserva una copia en el almacenamiento local del navegador (<code>localStorage</code>), con la clave <code>edhuco:diario</code>. La app no la envía al servidor.</p>
+  <p>Se conserva una sola nota por perfil de navegador y dominio, sin fecha de caducidad automática. Permanece hasta que la reemplaces o la borres, o hasta que el navegador elimine los datos del sitio. En modo privado puede desaparecer al cerrar la sesión.</p>
+  <p>Si utilizaste una versión anterior, puede quedar una nota que se guardó automáticamente. Para leerla, pulsa «Recuperar nota» al final del ritual. Cualquier persona que use tu mismo perfil podrá hacerlo. Evita guardar información sensible o de otras personas.</p>
+  <h2>Eliminar la nota</h2>
+  <p>Este botón solo elimina la nota guardada en este navegador para esta dirección web. Si tienes la nota abierta en otra pestaña, ciérrala también.</p>
+  <JournalControls />
+  <h2>Permisos del navegador</h2>
+  <p>En los ajustes de privacidad del navegador puedes buscar este sitio y bloquear o eliminar sus datos. Si bloqueas el almacenamiento, podrás seguir usando la experiencia sin conservar el diario.</p>
+  <p>Las páginas externas tienen sus propias políticas. Consulta también <a href="/privacidad/">cómo se tratan los datos de navegación y contacto</a>.</p>
+</Legal>

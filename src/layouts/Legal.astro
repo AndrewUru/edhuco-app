@@ -1,0 +1,25 @@
+---
+import Base from './Base.astro';
+const { title, description } = Astro.props;
+---
+<Base scene="quiz" title={title + ' · EDHUCO'} description={description}>
+  <div class="legal">
+    <article>
+      <span class="eyebrow">EDHUCO · 21 diciembre 2026</span>
+      <h1>{title}</h1>
+      <slot />
+      <a class="btn" href="/">Volver al viaje</a>
+    </article>
+  </div>
+</Base>
+<style>
+  .legal { min-height:100svh; padding: 9.5rem 6% 4rem; background:linear-gradient(115deg,#08100efa,#08100ec9); }
+  article { max-width: 46rem; margin:auto; overflow-wrap:anywhere; }
+  .eyebrow { font-size:.68rem; letter-spacing:.12em; }
+  h1 { font-size:clamp(2.35rem,7vw,5rem); margin:.7rem 0 1.5rem; }
+  article :global(h2) { font-size:clamp(1.8rem,4vw,2.4rem); margin:2rem 0 .8rem; }
+  article :global(p) { color:var(--muted); line-height:1.75; margin-bottom:.85rem; }
+  article :global(a:not(.btn)) { color:var(--gold); text-underline-offset:.2rem; }
+  .btn { margin-top:1.8rem; }
+  :global(.top:has(+ main .legal)) { background:linear-gradient(#080e0dfc 86%,transparent); padding-bottom:1.4rem; }
+</style>
