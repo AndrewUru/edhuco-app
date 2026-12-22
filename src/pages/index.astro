@@ -4,7 +4,27 @@ import Base from '../layouts/Base.astro';
 import { animals } from '../data/animals';
 import { site } from '../data/site';
 
-const beasts = [animals.jaguar, animals.condor, animals.serpiente];
+// El viaje tiene sus propias lecturas, independientes del test y del oráculo.
+const beasts = [
+  {
+    ...animals.jaguar,
+    quality: 'Presencia',
+    text: 'El jaguar no corre detrás de todo lo que se mueve. Espera, siente el suelo bajo las patas y actúa cuando llega su momento. Su medicina es estar aquí, entero, con los sentidos despiertos.',
+    question: '¿Qué puedo percibir si hago una pausa?',
+  },
+  {
+    ...animals.condor,
+    quality: 'Visión',
+    text: 'El cóndor sube sin esfuerzo sobre las corrientes de aire. Desde arriba, lo que parecía un muro es solo una piedra en el camino. Su medicina es la perspectiva: ver el conjunto antes de decidir.',
+    question: '¿Qué cambia si miro esto desde más lejos?',
+  },
+  {
+    ...animals.serpiente,
+    quality: 'Transformación',
+    text: 'La serpiente cambia de piel cuando la antigua ya no le cabe. No lo fuerza ni lo retrasa. Su medicina es soltar lo que ya cumplió su función para dejar sitio a lo nuevo.',
+    question: '¿Qué estoy listo para dejar atrás?',
+  },
+];
 ---
 
 <Base scene="journey">
