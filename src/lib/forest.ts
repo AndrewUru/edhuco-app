@@ -7,6 +7,7 @@
  *             y late con el sonido
  *  - quiz:    deriva lenta entre los árboles
  */
+import { air, woodland } from './woodland';
 import * as THREE from 'three';
 
 export type SceneMode = 'journey' | 'ritual' | 'quiz';
@@ -65,7 +66,7 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
 
   const small = matchMedia('(max-width: 720px)').matches;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
@@ -82,11 +83,6 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
-    uniforms: {
-      top: { value: new THREE.Color('#050c0b') },
-      mid: { value: new THREE.Color('#1b2722') },
-      horizon: { value: new THREE.Color('#8a5428') },
-    },
     vertexShader: /* glsl */ `
       varying vec3 vDir;
       void main() {
@@ -94,98 +90,21 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 top; uniform vec3 mid; uniform vec3 horizon;
+      ${air}
       varying vec3 vDir;
       void main() {
-        float h = vDir.y;
-        vec3 c = mix(horizon, mid, smoothstep(-0.02, 0.16, h));
-        c = mix(c, top, smoothstep(0.14, 0.55, h));
-        float sun = pow(max(0.0, dot(normalize(vec3(vDir.x, 0.0, vDir.z)), vec3(0.0, 0.0, -1.0))), 8.0);
-        c += vec3(1.0, 0.55, 0.22) * sun * (1.0 - smoothstep(0.0, 0.3, abs(h))) * 0.45;
-        gl_FragColor = vec4(c, 1.0);
+        vec3 ray=normalize(vDir);
+        float d=length(ray-sunDir);
+        vec3 c=mist(ray)+vec3(1.,.79,.49)*(exp(-d*19.)*.7+1.-smoothstep(.026,.028,d));
+        gl_FragColor=vec4(c,1.);
       }`,
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(450, 32, 16), skyMat);
   sky.renderOrder = -1;
   scene.add(sky);
 
-  // ── Luz ──────────────────────────────────────────────────
-  scene.add(new THREE.HemisphereLight('#9db3a6', '#1b120a', 0.75));
-  const sun = new THREE.DirectionalLight('#ffad6b', 1.6);
-  sun.position.set(-30, 25, -160);
-  scene.add(sun);
-
-  // ── Suelo ────────────────────────────────────────────────
-  const groundGeo = new THREE.PlaneGeometry(260, 300, small ? 90 : 150, small ? 100 : 170);
-  groundGeo.rotateX(-Math.PI / 2);
-  groundGeo.translate(0, 0, -60);
-  const pos = groundGeo.attributes.position as THREE.BufferAttribute;
-  for (let i = 0; i < pos.count; i++) pos.setY(i, groundHeight(pos.getX(i), pos.getZ(i)));
-  groundGeo.computeVertexNormals();
-  const ground = new THREE.Mesh(
-    groundGeo,
-    new THREE.MeshStandardMaterial({ color: '#2b2a1c', roughness: 1, flatShading: true }),
-  );
-  scene.add(ground);
-
-  // ── Árboles ──────────────────────────────────────────────
   const rand = rng(7);
-  const treeCount = small ? 900 : 1700;
-  const coneGeo = new THREE.ConeGeometry(1, 1, 7);
-  coneGeo.translate(0, 0.5, 0);
-  const trees = new THREE.InstancedMesh(
-    coneGeo,
-    new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, flatShading: true }),
-    treeCount * 2,
-  );
-  const m = new THREE.Matrix4();
-  const q = new THREE.Quaternion();
-  const sc = new THREE.Vector3();
-  const p = new THREE.Vector3();
-  const col = new THREE.Color();
-  let placed = 0;
-  let guard = 0;
-  while (placed < treeCount && guard++ < treeCount * 20) {
-    const x = (rand() - 0.5) * 230;
-    const z = 75 - rand() * 280;
-    const dPath = Math.abs(x - pathX(z));
-    if (dPath < 3.5 + rand() * 4) continue;
-    const dClear = Math.hypot(x - pathX(CLEARING_Z), z - CLEARING_Z);
-    if (dClear < 16) continue;
-    const h = 7 + rand() * 10 + Math.min(6, dPath * 0.05);
-    const r = h * (0.18 + rand() * 0.06);
-    const y = groundHeight(x, z) - 0.5;
-    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rand() * Math.PI);
-    col.setHSL(0.3 + rand() * 0.08, 0.25 + rand() * 0.15, 0.09 + rand() * 0.06);
-    // tronco + copa en dos pisos
-    sc.set(r, h * 0.62, r);
-    p.set(x, y + h * 0.12, z);
-    trees.setMatrixAt(placed * 2, m.compose(p, q, sc));
-    trees.setColorAt(placed * 2, col);
-    sc.set(r * 0.72, h * 0.55, r * 0.72);
-    p.set(x, y + h * 0.45, z);
-    trees.setMatrixAt(placed * 2 + 1, m.compose(p, q, sc));
-    trees.setColorAt(placed * 2 + 1, col.offsetHSL(0, 0, 0.015));
-    placed++;
-  }
-  trees.count = placed * 2;
-  trees.instanceMatrix.needsUpdate = true;
-  if (trees.instanceColor) trees.instanceColor.needsUpdate = true;
-  scene.add(trees);
-
-  // ── Montañas (siluetas sin niebla) ───────────────────────
-  const mountMat = new THREE.MeshBasicMaterial({ color: '#191d18', fog: false });
-  const mountains = new THREE.Group();
-  for (let i = 0; i < 16; i++) {
-    const h = 50 + rand() * 70;
-    const mesh = new THREE.Mesh(new THREE.ConeGeometry(h * 0.9, h, 5 + Math.floor(rand() * 3)), mountMat);
-    const a = -Math.PI / 2 + (rand() - 0.5) * 2.4;
-    const d = 300 + rand() * 60;
-    mesh.position.set(Math.cos(a) * d, h / 2 - 12, -60 + Math.sin(a) * d);
-    mesh.rotation.y = rand() * Math.PI;
-    mountains.add(mesh);
-  }
-  scene.add(mountains);
+  woodland(scene, small, rand, pathX, groundHeight, CLEARING_Z);
 
   // ── Luciérnagas ──────────────────────────────────────────
   const fireCount = small ? 380 : 650;
@@ -224,14 +143,14 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
         gl_Position = projectionMatrix * mv;
         gl_PointSize = uScale * (5.0 + uLevel * 9.0) * (14.0 / max(1.0, -mv.z));
         float flick = sin(t * 1.6 + phase * 40.0);
-        vAlpha = (0.35 + 0.65 * flick * flick) * smoothstep(120.0, 20.0, -mv.z);
+        vAlpha = (0.35 + 0.65 * flick * flick) * (1.0 - smoothstep(20.0, 85.0, -mv.z));
       }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uColor; uniform float uLevel;
       varying float vAlpha;
       void main() {
         float d = length(gl_PointCoord - 0.5);
-        float a = smoothstep(0.5, 0.0, d);
+        float a = (1.0 - smoothstep(0.0, 0.5, d));
         gl_FragColor = vec4(uColor, a * a * vAlpha * (0.75 + uLevel));
       }`,
   });
@@ -281,7 +200,7 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
       uniforms: { uColor: { value: ringColor }, uLevel: { value: 0 } },
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
       fragmentShader: `uniform vec3 uColor; uniform float uLevel; varying vec2 vUv;
-        void main(){ float d = length(vUv - 0.5) * 2.0; float a = smoothstep(1.0, 0.55, d) * (0.10 + uLevel * 0.35); gl_FragColor = vec4(uColor, a); }`,
+        void main(){ float d = length(vUv - 0.5) * 2.0; float a = (1.0 - smoothstep(0.55, 1.0, d)) * (0.10 + uLevel * 0.35); gl_FragColor = vec4(uColor, a); }`,
     }),
   );
   ring.add(glow);
@@ -316,10 +235,12 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
   camera.position.copy(camPos);
   camera.lookAt(camLook);
 
+  let dirty = true;
   function resize() {
     const w = canvas.clientWidth || window.innerWidth;
     const h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
+    dirty = true;
     camera.aspect = w / h;
     camera.fov = w / h < 0.8 ? 68 : 58;
     camera.updateProjectionMatrix();
@@ -327,16 +248,20 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
   resize();
   window.addEventListener('resize', resize);
 
+  const fireTint = new THREE.Color("#ffe3a3");
   const clock = new THREE.Clock();
   let raf = 0;
   function frame() {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, clock.getDelta());
-    const t = clock.elapsedTime;
+    const t = reduceMotion ? 0 : clock.elapsedTime;
     const level = levelFn();
+    // With reduced motion the background only changes on input or during the ritual.
+    if (reduceMotion && !dirty && !level && !breathStart && ringColor.equals(accent)) return;
+    dirty = false;
 
     if (mode === 'journey') {
-      progress += (target - progress) * (1 - Math.exp(-dt * 3.2));
+      progress += reduceMotion ? target - progress : (target - progress) * (1 - Math.exp(-dt * 3.2));
       curve.getPoint(Math.min(1, progress), wantPos);
       const ahead = Math.min(1, progress + 0.035);
       curve.getPoint(ahead, wantLook);
@@ -350,7 +275,7 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
       wantPos.set(pathX(z) + Math.sin(t * 0.05) * 1.5, groundHeight(pathX(z), z) + 2.2, z);
       wantLook.set(pathX(z - 12), 3.2 + Math.sin(t * 0.08) * 0.6, z - 12);
     }
-    const k = 1 - Math.exp(-dt * (mode === 'journey' ? 6 : 1.4));
+    const k = reduceMotion ? 1 : 1 - Math.exp(-dt * (mode === 'journey' ? 6 : 1.4));
     camPos.lerp(wantPos, k);
     camLook.lerp(wantLook, k);
     camera.position.copy(camPos);
@@ -358,8 +283,9 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
     sky.position.copy(camera.position);
 
     // color de acento
-    ringColor.lerp(accent, 1 - Math.exp(-dt * 1.5));
-    fireMat.uniforms.uColor.value.copy(ringColor).lerp(new THREE.Color('#ffe3a3'), 0.35);
+    if (reduceMotion) ringColor.copy(accent);
+    else ringColor.lerp(accent, 1 - Math.exp(-dt * 1.5));
+    fireMat.uniforms.uColor.value.copy(ringColor).lerp(fireTint, 0.35);
     fireMat.uniforms.uTime.value = t;
     fireMat.uniforms.uLevel.value = level;
     (glow.material as THREE.ShaderMaterial).uniforms.uLevel.value = level;
@@ -386,18 +312,22 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
 
   instance = {
     setProgress(v) {
+      dirty = true;
       target = Math.min(1, Math.max(0, v));
     },
     setMode(m2) {
+      dirty = true;
       mode = m2;
     },
     setAccent(hex) {
+      dirty = true;
       accent.set(hex);
     },
     setLevelSource(fn) {
       levelFn = fn;
     },
     setBreath(start) {
+      dirty = true;
       breathStart = start;
     },
   };

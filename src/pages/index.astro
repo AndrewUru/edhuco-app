@@ -127,13 +127,22 @@ const beasts = [animals.jaguar, animals.condor, animals.serpiente];
     padding: 1.6rem;
     margin: -1.6rem;
     border-radius: 28px;
-    background: radial-gradient(ellipse at 30% 40%, var(--panel), transparent 75%);
+    text-shadow: 0 2px 9px #020906b0;
+    background: radial-gradient(ellipse at 36% 48%, #04100edb, #04100e70 48%, transparent 76%);
   }
   .panel > p:not(.note):not(.tagline):not(.quality) { color: var(--muted); font-size: 1.05rem; }
   h2 { font-size: clamp(2.6rem, 9vw, 4.4rem); }
 
   .hero { min-height: 100svh; flex-direction: column; justify-content: center; align-items: flex-start; position: relative; }
-  .hero h1 { font-size: clamp(4.2rem, 20vw, 9rem); letter-spacing: 0.04em; font-weight: 400; }
+  .panel .note { color: var(--muted); }
+  .panel .btn, .panel button { text-shadow: none; }
+  .hero h1 { font-size: clamp(3.2rem, 19.5vw, 9rem); letter-spacing: 0.04em; font-weight: 400; }
+  @media (max-width: 700px) {
+    .chapter { padding-inline: 8%; }
+    .panel { padding: 1.15rem; margin: -1.15rem; }
+    .hero .panel { gap: .9rem; }
+    .hero { padding-bottom: 8rem; }
+  }
   .spark { color: var(--accent); display: flex; align-items: center; gap: 0.8rem; }
   .spark::before, .spark::after { content: ''; width: 3rem; height: 1px; background: var(--line); }
   .tagline { font-family: var(--serif); font-size: clamp(1.6rem, 6vw, 2.3rem); line-height: 1.15; }
