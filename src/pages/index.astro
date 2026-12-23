@@ -11,18 +11,28 @@ const beasts = [
     quality: 'Presencia',
     text: 'El jaguar no corre detrás de todo lo que se mueve. Espera, siente el suelo bajo las patas y actúa cuando llega su momento. Su medicina es estar aquí, entero, con los sentidos despiertos.',
     question: '¿Qué puedo percibir si hago una pausa?',
+    focus: '50% 42%',
+    spread: '52%',
+    grade: 'brightness(.9) saturate(1.05)',
   },
   {
     ...animals.condor,
     quality: 'Visión',
     text: 'El cóndor sube sin esfuerzo sobre las corrientes de aire. Desde arriba, lo que parecía un muro es solo una piedra en el camino. Su medicina es la perspectiva: ver el conjunto antes de decidir.',
     question: '¿Qué cambia si miro esto desde más lejos?',
+    // Cielo casi blanco: se oscurece y se calienta para que parezca luz entre las copas.
+    focus: '56% 50%',
+    spread: '40%',
+    grade: 'brightness(.6) sepia(.5) saturate(1.1) contrast(1.2)',
   },
   {
     ...animals.serpiente,
     quality: 'Transformación',
     text: 'La serpiente cambia de piel cuando la antigua ya no le cabe. No lo fuerza ni lo retrasa. Su medicina es soltar lo que ya cumplió su función para dejar sitio a lo nuevo.',
     question: '¿Qué estoy listo para dejar atrás?',
+    focus: '44% 45%',
+    spread: '52%',
+    grade: 'brightness(.88)',
   },
 ];
 ---
@@ -31,6 +41,7 @@ const beasts = [
   <div class="journey" data-journey>
     <!-- 0 · Umbral -->
     <section class="chapter hero" data-accent="#d6b56d">
+      <div class="dawn" aria-hidden="true"></div>
       <div class="panel reveal">
         <span class="spark" aria-hidden="true">✦</span>
         <h1>{site.name}</h1>
@@ -63,16 +74,16 @@ const beasts = [
     <!-- 2,3,4 · Animales de poder -->
     {
       beasts.map((a, i) => (
-        <section class={`chapter beast ${i % 2 ? 'right' : ''}`} data-accent={a.accent} style={`--accent:${a.accent}`}>
+        <section class={`chapter beast ${i % 2 ? 'right' : ''}`} data-accent={a.accent} data-beast style={`--accent:${a.accent};--focus:${a.focus};--spread:${a.spread};--grade:${a.grade}`}>
+          <div class="apparition" aria-hidden="true">
+            <div class="halo"></div>
+            <div class="flash"></div>
+            <img src={a.photo} width="480" height="480" alt="" decoding="async" />
+          </div>
           <div class="panel reveal">
-            <div class="beast-head">
-              <img class="animal-photo" src={a.photo} width="480" height="480" alt="" />
-              <div>
-                <span class="eyebrow">Animal de poder</span>
-                <h2>{a.name}</h2>
-                <p class="quality">{a.quality}</p>
-              </div>
-            </div>
+            <span class="eyebrow">Animal de poder</span>
+            <h2>{a.name}</h2>
+            <p class="quality">{a.quality}</p>
             <p>{a.text}</p>
             <blockquote>{a.question}</blockquote>
           </div>
@@ -133,6 +144,8 @@ const beasts = [
 </Base>
 
 <style>
+  /* Los halos y los animales pueden salir por los lados: se recortan sin crear un contenedor de scroll. */
+  .journey { overflow-x: clip; }
   .chapter {
     min-height: 130svh;
     display: flex;
@@ -146,9 +159,19 @@ const beasts = [
     gap: 1.1rem;
     padding: 1.6rem;
     margin: -1.6rem;
-    border-radius: 28px;
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
     text-shadow: 0 2px 9px #020906b0;
-    background: radial-gradient(ellipse at 36% 48%, #04100edb, #04100e70 48%, transparent 76%);
+  }
+  /* Halo sin bordes detrás del texto (antes era una caja con el degradado cortado). */
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: -22% -26%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, #04100ecc, #04100e6b 55%, transparent);
   }
   .panel > p:not(.note):not(.tagline):not(.quality) { color: var(--muted); font-size: 1.05rem; }
   h2 { font-size: clamp(2.6rem, 9vw, 4.4rem); }
@@ -156,7 +179,7 @@ const beasts = [
   .hero { min-height: 100svh; flex-direction: column; justify-content: center; align-items: flex-start; position: relative; }
   .panel .note { color: var(--muted); }
   .panel .btn, .panel button { text-shadow: none; }
-  .hero h1 { font-size: clamp(3.2rem, 19.5vw, 9rem); letter-spacing: 0.04em; font-weight: 400; }
+  .hero h1 { font-size: clamp(3.2rem, 19.5vw, 9rem); letter-spacing: 0.04em; font-weight: 400; white-space: nowrap; }
   @media (max-width: 700px) {
     .chapter { padding-inline: 8%; }
     .panel { padding: 1.15rem; margin: -1.15rem; }
@@ -194,9 +217,112 @@ const beasts = [
     100% { transform: scaleY(1); opacity: 0; }
   }
 
-  .beast-head { display: flex; gap: 1.1rem; align-items: center; }
-  .beast-head .animal-photo { width: clamp(110px, 12vw, 162px); height: auto; flex: none; }
-  @media (max-width: 620px) { .beast-head { flex-direction: column; align-items: flex-start; } }
+  /* ── Animales que emergen del bosque ──────────────────
+     --near (0→1) y --t (-1→1) los calcula el scroll: el animal sale de la niebla al llegar a su capítulo. */
+  .beast { position: relative; }
+  .apparition {
+    position: absolute;
+    top: 50%;
+    right: clamp(0rem, 5vw, 6rem);
+    width: min(50vw, 80svh);
+    aspect-ratio: 1;
+    pointer-events: none;
+    opacity: var(--near, 0);
+    transform: translateY(calc(-50% + var(--t, 0) * -9vh)) scale(calc(1.16 - 0.16 * var(--near, 0)));
+    filter: blur(calc((1 - var(--near, 0)) * 10px));
+    will-change: transform, opacity, filter;
+  }
+  .beast.right .apparition { right: auto; left: clamp(0rem, 5vw, 6rem); }
+  .apparition img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: var(--grade);
+    /* Disuelto en círculo desde la cabeza y, además, en los cuatro bordes: nunca queda un corte recto. */
+    --fade: radial-gradient(ellipse var(--spread, 52%) var(--spread, 52%) at var(--focus), #000 34%, #0009 64%, transparent 100%),
+      linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent),
+      linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+    -webkit-mask-image: var(--fade);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade);
+    mask-composite: intersect;
+  }
+  .halo, .flash { position: absolute; inset: -18%; border-radius: 50%; }
+  .halo {
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 34%, transparent), transparent);
+    mix-blend-mode: screen;
+    animation: halo 10s ease-in-out infinite;
+  }
+  @keyframes halo { 0%, 100% { opacity: .45; scale: .92; } 40% { opacity: .9; scale: 1.04; } }
+  .flash {
+    z-index: 1;
+    opacity: 0;
+    background: radial-gradient(closest-side, #fff8e6, color-mix(in srgb, var(--accent) 60%, transparent) 30%, transparent 70%);
+    mix-blend-mode: screen;
+  }
+  .beast:global(.lit) .flash { animation: flash 1.8s var(--ease); }
+  @keyframes flash { 0% { opacity: 0; scale: .3; } 18% { opacity: .95; } 100% { opacity: 0; scale: 1.25; } }
+  @media (max-width: 700px) {
+    .beast, .beast.right { flex-direction: column; justify-content: center; align-items: stretch; }
+    .apparition, .beast.right .apparition {
+      position: relative;
+      top: auto; left: auto; right: auto;
+      width: min(94vw, 50svh);
+      margin: 0 auto -4.5rem;
+      transform: translateY(calc(var(--t, 0) * -5vh)) scale(calc(1.16 - 0.16 * var(--near, 0)));
+    }
+  }
+
+  /* ── Texto con ritmo: palabras que salen de la niebla y la pregunta que llega después ── */
+  :global(.js) .reveal h2 :global(.w) {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(10px);
+    translate: 0 0.35em;
+    transition: opacity 1s var(--ease), filter 1.1s var(--ease), translate 1s var(--ease);
+    transition-delay: calc(var(--i) * 110ms + 150ms);
+  }
+  :global(.js) .reveal:global(.is-in) h2 :global(.w) { opacity: 1; filter: none; translate: none; }
+  :global(.js) .reveal .quality,
+  :global(.js) .reveal blockquote {
+    opacity: 0;
+    translate: 0 0.5em;
+    transition: opacity 1.4s var(--ease), translate 1.4s var(--ease);
+  }
+  :global(.js) .reveal .quality { transition-delay: 0.55s; }
+  :global(.js) .reveal blockquote { transition-delay: 1.2s; }
+  :global(.js) .reveal:global(.is-in) .quality,
+  :global(.js) .reveal:global(.is-in) blockquote { opacity: 1; translate: none; }
+
+  /* ── Portada: amanece desde el final del sendero y EDHUCO se enciende letra a letra ── */
+  @property --r { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+  .dawn {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    display: none;
+    background: radial-gradient(ellipse 62% 72% at 54% 42%, transparent var(--r), #030908 calc(var(--r) + 38%));
+  }
+  .dawn:global(.play) { display: block; animation: dawn 3.4s cubic-bezier(0.3, 0.1, 0.2, 1) 0.15s both; }
+  @keyframes dawn { from { --r: 0%; } 80% { opacity: 1; } to { --r: 130%; opacity: 0; } }
+  .hero h1 :global(.l) {
+    display: inline-block;
+    animation: ignite 1.9s var(--ease) both;
+    animation-delay: calc(var(--i) * 150ms + 0.45s);
+  }
+  @keyframes ignite {
+    0% { opacity: 0; filter: blur(14px); color: var(--gold); text-shadow: none; }
+    45% { opacity: 1; filter: blur(0); color: #fff4d8; text-shadow: 0 0 26px #f3d58a, 0 0 70px #d6b56d99; }
+    100% { opacity: 1; color: var(--ink); text-shadow: 0 0 22px #d6b56d38; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .apparition { transform: translateY(-50%); filter: none; transition: opacity 0.4s; }
+    .halo, .beast:global(.lit) .flash, .hero h1 :global(.l) { animation: none; }
+    :global(.js) .reveal h2 :global(.w), :global(.js) .reveal .quality, :global(.js) .reveal blockquote { filter: none; translate: none; transition: opacity 0.3s; transition-delay: 0s; }
+  }
+  @media (prefers-reduced-motion: reduce) and (max-width: 700px) { .apparition { transform: none; } }
   .quality { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--accent); }
   blockquote {
     margin: 0.3rem 0 0;
@@ -242,7 +368,7 @@ const beasts = [
   .volume input { accent-color: var(--accent); }
 
   .end { min-height: 120svh; justify-content: center; }
-  .end .panel { text-align: center; justify-items: center; max-width: 40rem; background: radial-gradient(ellipse at 50% 50%, var(--panel), transparent 70%); }
+  .end .panel { text-align: center; justify-items: center; max-width: 40rem; }
   .cards { display: grid; gap: 0.8rem; width: 100%; margin-top: 0.5rem; }
   @media (min-width: 680px) { .cards { grid-template-columns: 1fr 1fr; } }
   .card {
@@ -272,6 +398,50 @@ const beasts = [
     if (!root) return;
     const chapters = [...root.querySelectorAll<HTMLElement>('.chapter')];
     const last = chapters.length - 1;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Divide un título en piezas animables; el lector de pantalla sigue leyendo el texto entero.
+    function split(el: HTMLElement, by: 'w' | 'l') {
+      if (el.dataset.split) return;
+      el.dataset.split = '1';
+      const text = (el.textContent ?? '').trim();
+      el.setAttribute('aria-label', text);
+      const parts = by === 'w' ? text.split(/\s+/) : [...text];
+      el.replaceChildren(
+        ...parts.flatMap((part, i) => {
+          const span = document.createElement('span');
+          span.className = by;
+          span.setAttribute('aria-hidden', 'true');
+          span.style.setProperty('--i', String(i));
+          span.textContent = part;
+          return by === 'w' && i ? [document.createTextNode(' '), span] : [span];
+        }),
+      );
+    }
+    root.querySelectorAll<HTMLElement>('.chapter:not(.hero) h2').forEach((h) => split(h, 'w'));
+    const title = root.querySelector<HTMLElement>('.hero h1');
+    if (title) split(title, 'l');
+
+    // Amanecer: una vez por sesión, la luz se abre desde el final del sendero.
+    const dawn = root.querySelector<HTMLElement>('.dawn');
+    if (dawn && !reduced && !sessionStorage.getItem('edhuco-dawn')) {
+      sessionStorage.setItem('edhuco-dawn', '1');
+      dawn.classList.add('play');
+      dawn.addEventListener('animationend', () => dawn.classList.remove('play'), { once: true });
+    }
+
+    // Animales: cada uno sale de la niebla cuando su capítulo cruza el centro de la pantalla.
+    const beasts = [...root.querySelectorAll<HTMLElement>('[data-beast]')];
+    function emerge(vc: number) {
+      for (const b of beasts) {
+        const t = Math.max(-1, Math.min(1, (vc - (b.offsetTop + b.offsetHeight / 2)) / (b.offsetHeight * 0.75)));
+        const x = 1 - Math.min(1, Math.abs(t) * 1.25);
+        const near = reduced ? (x > 0.3 ? 1 : 0) : x * x * (3 - 2 * x);
+        b.style.setProperty('--t', t.toFixed(3));
+        b.style.setProperty('--near', near.toFixed(3));
+        if (near > 0.85) b.classList.add('lit');
+      }
+    }
 
     // progreso del sendero: el centro de cada capítulo corresponde a un punto clave
     let ticking = false;
@@ -290,6 +460,7 @@ const beasts = [
         }
       }
       getForest()?.setProgress(p);
+      emerge(vc);
     }
     const onScroll = () => {
       if (!ticking) {
