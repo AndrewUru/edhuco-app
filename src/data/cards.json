@@ -12,6 +12,7 @@
     "practice": "Dedica cinco minutos a una tarea que habías dejado a medias.",
     "id": 1,
     "photo": "/animales/1.webp",
+    "art": "/animales/arte/01-escarabajo.webp",
     "author": "Axel Strauß",
     "source": "https://commons.wikimedia.org/wiki/File:Scarabaeus_viettei_01.jpg",
     "license": "by-sa/3.0"
@@ -29,6 +30,7 @@
     "practice": "Anota un momento de esta semana en el que te sentiste vivo y repite un detalle.",
     "id": 2,
     "photo": "/animales/2.webp",
+    "art": "/animales/arte/02-ciervo.webp",
     "author": "Luc Viatour / https://Lucnix.be",
     "source": "https://commons.wikimedia.org/wiki/File:Cervus_elaphus_Luc_Viatour_6.jpg",
     "license": "by-sa/3.0"
@@ -46,6 +48,7 @@
     "practice": "Ensaya en voz baja un límite que quieras expresar.",
     "id": 3,
     "photo": "/animales/3.webp",
+    "art": "/animales/arte/03-leon.webp",
     "author": "© Giles Laurent · gileslaurent.com",
     "source": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
     "license": "by-sa/4.0"
@@ -63,6 +66,7 @@
     "practice": "Deja que alguien termine de hablar antes de preparar tu respuesta.",
     "id": 4,
     "photo": "/animales/4.webp",
+    "art": "/animales/arte/04-elefante.webp",
     "author": "© Giles Laurent · gileslaurent.com",
     "source": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
     "license": "by-sa/4.0"
@@ -80,6 +84,7 @@
     "practice": "Resuelve en dos minutos un asunto sencillo que tengas claro.",
     "id": 5,
     "photo": "/animales/5.webp",
+    "art": "/animales/arte/05-libelula.webp",
     "author": "Charles J. Sharp",
     "source": "https://commons.wikimedia.org/wiki/File:Red_grasshawk_%28Neurothemis_fluctuans%29_male_Phuket_2.jpg",
     "license": "by-sa/4.0"
@@ -97,6 +102,7 @@
     "practice": "Escribe una preferencia tuya antes de preguntar al grupo.",
     "id": 6,
     "photo": "/animales/6.webp",
+    "art": "/animales/arte/06-camaleon.webp",
     "author": "Charles J. Sharp",
     "source": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_%28Furcifer_pardalis%29_male_Nosy_Be.jpg",
     "license": "by-sa/4.0"
@@ -114,6 +120,7 @@
     "practice": "Nombra una preocupación y una persona a quien puedas contársela.",
     "id": 7,
     "photo": "/animales/7.webp",
+    "art": "/animales/arte/07-ballena.webp",
     "author": "Juan Cruzado Cortés",
     "source": "https://commons.wikimedia.org/wiki/File:Humpback_whale_breaching_off_Cabo_San_Lucas.jpg",
     "license": "by/4.0"
@@ -131,6 +138,7 @@
     "practice": "Divide un pendiente en tres pasos y señala dónde vas a parar.",
     "id": 8,
     "photo": "/animales/8.webp",
+    "art": "/animales/arte/08-hormiga.webp",
     "author": "Samantha Henneke",
     "source": "https://commons.wikimedia.org/wiki/File:Red_Ant_-_March_2025.jpg",
     "license": "by/2.0"
@@ -148,6 +156,7 @@
     "practice": "Sustituye una frase que empieza por «yo siempre» por otra que empiece por «hoy elijo».",
     "id": 9,
     "photo": "/animales/9.webp",
+    "art": "/animales/arte/09-mariposa.webp",
     "author": "Kenneth Dwain Harrelson",
     "source": "https://commons.wikimedia.org/wiki/File:Monarch_In_May.jpg",
     "license": "by-sa/3.0"
@@ -165,6 +174,7 @@
     "practice": "Acuerda una señal sencilla para pedir apoyo a alguien cercano.",
     "id": 10,
     "photo": "/animales/10.webp",
+    "art": "/animales/arte/10-orca.webp",
     "author": "Robert Pittman",
     "source": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg",
     "license": "PD"
@@ -182,6 +192,7 @@
     "practice": "Escribe un hecho comprobable junto a una interpretación y compara ambos.",
     "id": 11,
     "photo": "/animales/11.webp",
+    "art": "/animales/arte/11-cocodrilo.webp",
     "author": "Dewet",
     "source": "https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg",
     "license": "by-sa/2.0"
@@ -199,6 +210,7 @@
     "practice": "Haz una pregunta abierta y resume lo aprendido en una frase.",
     "id": 12,
     "photo": "/animales/12.webp",
+    "art": "/animales/arte/12-buho.webp",
     "author": "Martin Mecnarowski ( http://www.photomecan.eu/ )",
     "source": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_3_%28Martin_Mecnarowski%29.jpg",
     "license": "by-sa/3.0"
@@ -216,6 +228,7 @@
     "practice": "Pregunta a una persona qué apoyo quiere recibir y acepta su respuesta.",
     "id": 13,
     "photo": "/animales/13.webp",
+    "art": "/animales/arte/13-lobo.webp",
     "author": "User:Mas3cf",
     "source": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg",
     "license": "by-sa/4.0"
@@ -233,6 +246,7 @@
     "practice": "Agradece una contribución concreta que suele pasar inadvertida.",
     "id": 14,
     "photo": "/animales/14.webp",
+    "art": "/animales/arte/14-abeja.webp",
     "author": "Andreas Trepte · www.avi-fauna.info",
     "source": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg",
     "license": "by-sa/2.5"
@@ -250,6 +264,7 @@
     "practice": "Relee un acuerdo y escribe qué mantendrías y qué revisarías.",
     "id": 15,
     "photo": "/animales/15.webp",
+    "art": "/animales/arte/15-cisne.webp",
     "author": "Sanchezn",
     "source": "https://commons.wikimedia.org/wiki/File:CygneVaires.jpg",
     "license": "by-sa/3.0"
@@ -267,6 +282,7 @@
     "practice": "Reduce un hábito a una versión que quepa en un día difícil.",
     "id": 16,
     "photo": "/animales/16.webp",
+    "art": "/animales/arte/16-tortuga.webp",
     "author": "Charles J. Sharp",
     "source": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_%28Chelonia_mydas%29_Moorea.jpg",
     "license": "by-sa/4.0"
@@ -284,6 +300,7 @@
     "practice": "Compara dos caminos según un valor que te importe.",
     "id": 17,
     "photo": "/animales/17.webp",
+    "art": "/animales/arte/17-cuervo.webp",
     "author": "Frank Schulenburg (1969–)",
     "source": "https://commons.wikimedia.org/wiki/File:Corvus_corax_clarionensis%2C_Point_Reyes_National_Seashore.jpg",
     "license": "by-sa/4.0"
@@ -301,6 +318,7 @@
     "practice": "Dibuja tu situación como un mapa y añade un punto que no habías considerado.",
     "id": 18,
     "photo": "/animales/18.webp",
+    "art": "/animales/arte/18-aguila.webp",
     "author": "Andy Morffew",
     "source": "https://commons.wikimedia.org/wiki/File:Bald_eagle_about_to_fly_in_Alaska_%282016%29.jpg",
     "license": "by/2.0"
@@ -318,6 +336,7 @@
     "practice": "Elige un gesto generoso y ponle un límite de tiempo.",
     "id": 19,
     "photo": "/animales/19.webp",
+    "art": "/animales/arte/19-bufalo.webp",
     "author": "Charles J. Sharp",
     "source": "https://commons.wikimedia.org/wiki/File:African_buffalo_%28Syncerus_caffer_caffer%29_male_with_cattle_egret.jpg",
     "license": "by-sa/4.0"
@@ -335,6 +354,7 @@
     "practice": "Cumple en privado un compromiso pequeño contigo.",
     "id": 20,
     "photo": "/animales/20.webp",
+    "art": "/animales/arte/20-pantera.webp",
     "author": "Davidvraju",
     "source": "https://commons.wikimedia.org/wiki/File:Black_Panther_-_India.jpg",
     "license": "by-sa/4.0"
@@ -352,6 +372,7 @@
     "practice": "Observa durante un minuto una superficie familiar y encuentra tres formas nuevas.",
     "id": 21,
     "photo": "/animales/21.webp",
+    "art": "/animales/arte/21-lagartija.webp",
     "author": "Mariomassone",
     "source": "https://commons.wikimedia.org/wiki/File:Podarcis_muralis_near_Entella_river_006.jpg",
     "license": "by-sa/4.0"
@@ -369,6 +390,7 @@
     "practice": "Escribe la primera línea de una conversación pendiente.",
     "id": 22,
     "photo": "/animales/22.webp",
+    "art": "/animales/arte/22-lagarto.webp",
     "author": "James Jolokia",
     "source": "https://commons.wikimedia.org/wiki/File:202306_Varanus_komodoensis.jpg",
     "license": "by/4.0"
@@ -386,6 +408,7 @@
     "practice": "Repite tres veces un gesto de tu oficio prestando atención a un detalle distinto.",
     "id": 23,
     "photo": "/animales/23.webp",
+    "art": "/animales/arte/23-pavo-real.webp",
     "author": "Kandukuru Nagarjun",
     "source": "https://commons.wikimedia.org/wiki/File:Peacock_on_tree_%2852077240794%29.jpg",
     "license": "by/2.0"
@@ -403,6 +426,7 @@
     "practice": "Imagina tres soluciones que no dependan de convencer a otra persona.",
     "id": 24,
     "photo": "/animales/24.webp",
+    "art": "/animales/arte/24-zorro.webp",
     "author": "ClaudiaTen",
     "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg",
     "license": "by-sa/4.0"
@@ -420,6 +444,7 @@
     "practice": "Escribe tu decisión desde el punto de vista de otra persona.",
     "id": 25,
     "photo": "/animales/25.webp",
+    "art": "/animales/arte/25-ser-humano.webp",
     "author": "Weltenbummler84",
     "source": "https://commons.wikimedia.org/wiki/File:Akha_cropped_hires.JPG",
     "license": "by-sa/2.0"
@@ -437,6 +462,7 @@
     "practice": "Confirma un compromiso o renegócialo con sinceridad.",
     "id": 26,
     "photo": "/animales/26.webp",
+    "art": "/animales/arte/26-caballo.webp",
     "author": "François Marchal · adaptación de Dana boomer",
     "source": "https://commons.wikimedia.org/wiki/File:Nokota_Horses_cropped.jpg",
     "license": "by-sa/3.0"
@@ -454,6 +480,7 @@
     "practice": "Elige una acción concreta y reserva diez minutos para iniciarla hoy.",
     "id": 27,
     "photo": "/animales/jaguar.webp",
+    "art": "/animales/arte/27-jaguar.webp",
     "author": "Charles J. Sharp",
     "source": "https://commons.wikimedia.org/wiki/File:Jaguar_%28Panthera_onca_palustris%29_female_Piquiri_River.JPG",
     "license": "by-sa/4.0"
@@ -471,6 +498,7 @@
     "practice": "Revisa una tarea y corrige solo el detalle que más influya en ella.",
     "id": 28,
     "photo": "/animales/28.webp",
+    "art": "/animales/arte/28-raton.webp",
     "author": "Autor desconocido · edición de Ilmari Karonen",
     "source": "https://commons.wikimedia.org/wiki/File:Mouse_white_background.jpg",
     "license": "PD"
@@ -488,6 +516,7 @@
     "practice": "Reserva un rato sin compromisos y decide en el momento cómo habitarlo.",
     "id": 29,
     "photo": "/animales/29.webp",
+    "art": "/animales/arte/29-quetzal.webp",
     "author": "lwolfartist",
     "source": "https://commons.wikimedia.org/wiki/File:Resplendent_quetzal_san_gerardo_de_dota_3.31.24_DSC_3989-topaz-denoiseraw.jpg",
     "license": "by/2.0"
@@ -505,6 +534,7 @@
     "practice": "Tararea una melodía que asocies a ese momento.",
     "id": 30,
     "photo": "/animales/30.webp",
+    "art": "/animales/arte/30-canario.webp",
     "author": "Juan Emilio",
     "source": "https://commons.wikimedia.org/wiki/File:Serinus_canaria_-Parque_Rural_del_Nublo%2C_Gran_Canaria%2C_Spain_-male-8a.jpg",
     "license": "by-sa/2.0"
@@ -522,6 +552,7 @@
     "practice": "Nombra el riesgo real y una precaución antes de avanzar.",
     "id": 31,
     "photo": "/animales/31.webp",
+    "art": "/animales/arte/31-tigre.webp",
     "author": "Charles J. Sharp",
     "source": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_%28Panthera_tigris_tigris%29_female_3_crop.jpg",
     "license": "by-sa/4.0"
@@ -539,6 +570,7 @@
     "practice": "Comparte con alguien una forma concreta de afecto que disfrutas.",
     "id": 32,
     "photo": "/animales/32.webp",
+    "art": "/animales/arte/32-gato.webp",
     "author": "Karin Langner-Bahmann",
     "source": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg",
     "license": "by-sa/3.0"
@@ -556,6 +588,7 @@
     "practice": "Formula un desacuerdo en una frase amable y directa.",
     "id": 33,
     "photo": "/animales/33.webp",
+    "art": "/animales/arte/33-oveja.webp",
     "author": "Keith Weller",
     "source": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg",
     "license": "PD"
@@ -573,6 +606,7 @@
     "practice": "Retoma un gesto de cuidado que habías dejado de hacer.",
     "id": 34,
     "photo": "/animales/34.webp",
+    "art": "/animales/arte/34-perro.webp",
     "author": "Crkuberan",
     "source": "https://commons.wikimedia.org/wiki/File:Lengthy_body_Kanni.jpg",
     "license": "by-sa/4.0"
@@ -590,6 +624,7 @@
     "practice": "Escribe una costumbre que te protegió y cuándo podrías flexibilizarla.",
     "id": 35,
     "photo": "/animales/35.webp",
+    "art": "/animales/arte/35-cucaracha.webp",
     "author": "Gary Alpert",
     "source": "https://commons.wikimedia.org/wiki/File:American-cockroach.jpg",
     "license": "by/2.5"
@@ -607,6 +642,7 @@
     "practice": "Modifica una sola cosa en tu espacio y observa cómo te sientes.",
     "id": 36,
     "photo": "/animales/36.webp",
+    "art": "/animales/arte/36-iguana.webp",
     "author": "© Hans Hillewaert",
     "source": "https://commons.wikimedia.org/wiki/File:Iguana_iguana_%28male_resting%29.jpg",
     "license": "by-sa/4.0"
@@ -624,6 +660,7 @@
     "practice": "Prueba durante tres minutos una habilidad nueva sin evaluar el resultado.",
     "id": 37,
     "photo": "/animales/37.webp",
+    "art": "/animales/arte/37-mono.webp",
     "author": "Rocktendo & Adam Gman",
     "source": "https://commons.wikimedia.org/wiki/File:Japanese_Snow_Monkey_%28Macaque%29_Mother_Grooms_Her_Young.jpg",
     "license": "by-sa/4.0"
@@ -641,6 +678,7 @@
     "practice": "Divide una hoja entre lo que ya ocurrió y lo que aún puedes decidir.",
     "id": 38,
     "photo": "/animales/condor.webp",
+    "art": "/animales/arte/38-condor.webp",
     "author": "Thomas Fuhrmann",
     "source": "https://commons.wikimedia.org/wiki/File:Peru_-_Colca_Canyon_-_Andean_condor_%28Vultur_gryphus%29_01.jpg",
     "license": "by-sa/4.0"
@@ -658,6 +696,7 @@
     "practice": "Aparta las distracciones y da diez minutos a una decisión pendiente.",
     "id": 39,
     "photo": "/animales/39.webp",
+    "art": "/animales/arte/39-halcon.webp",
     "author": "Mykola Swarnyk",
     "source": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg",
     "license": "by-sa/3.0"
@@ -675,6 +714,7 @@
     "practice": "Anota qué parte de ti muestras en tres ambientes y cuál quisieras compartir.",
     "id": 40,
     "photo": "/animales/40.webp",
+    "art": "/animales/arte/40-pulpo.webp",
     "author": "albert kok",
     "source": "https://commons.wikimedia.org/wiki/File:Octopus2.jpg",
     "license": "by-sa/3.0"
@@ -692,6 +732,7 @@
     "practice": "Une dos palabras al azar en un dibujo de un minuto.",
     "id": 41,
     "photo": "/animales/41.webp",
+    "art": "/animales/arte/41-arana.webp",
     "author": "Kevincollins123",
     "source": "https://commons.wikimedia.org/wiki/File:PlatycryptusUndatusFemale.jpg",
     "license": "by-sa/3.0"
@@ -709,6 +750,7 @@
     "practice": "Pregunta por una opinión distinta y encuentra un punto compartido.",
     "id": 42,
     "photo": "/animales/42.webp",
+    "art": "/animales/arte/42-pez-tropical.webp",
     "author": "Ritiks",
     "source": "https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg",
     "license": "by-sa/3.0"
@@ -726,6 +768,7 @@
     "practice": "Elimina una tarea redundante de tu próxima rutina.",
     "id": 43,
     "photo": "/animales/43.webp",
+    "art": "/animales/arte/43-tiburon.webp",
     "author": "Terry Goss",
     "source": "https://commons.wikimedia.org/wiki/File:White_shark.jpg",
     "license": "by/2.5"
@@ -743,6 +786,7 @@
     "practice": "Pon por escrito una preocupación recurrente y fija cuándo la revisarás.",
     "id": 44,
     "photo": "/animales/44.webp",
+    "art": "/animales/arte/44-mosca.webp",
     "author": "USDAgov",
     "source": "https://commons.wikimedia.org/wiki/File:Common_house_fly%2C_Musca_domestica.jpg",
     "license": "by/2.0"
@@ -760,6 +804,7 @@
     "practice": "Deja preparado algo que te permita empezar el día con calma.",
     "id": 45,
     "photo": "/animales/45.webp",
+    "art": "/animales/arte/45-oso.webp",
     "author": "Yathin S Krishnappa",
     "source": "https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg",
     "license": "by-sa/3.0"
@@ -777,6 +822,7 @@
     "practice": "Identifica una tarea que puedas delegar y acuerda cómo hacerlo.",
     "id": 46,
     "photo": "/animales/46.webp",
+    "art": "/animales/arte/46-burro.webp",
     "author": "Adrian Pingstone",
     "source": "https://commons.wikimedia.org/wiki/File:Donkey_in_Clovelly%2C_North_Devon%2C_England.jpg",
     "license": "PD"
@@ -794,6 +840,7 @@
     "practice": "Propón turnos para una tarea que siempre asume la misma persona.",
     "id": 47,
     "photo": "/animales/47.webp",
+    "art": "/animales/arte/47-ganso.webp",
     "author": "David Iliff (Diliff)",
     "source": "https://commons.wikimedia.org/wiki/File:Greylag_Goose_-_St_James%27s_Park%2C_London_-_Nov_2006.jpg",
     "license": "by-sa/3.0"
@@ -811,6 +858,7 @@
     "practice": "Describe una sensación corporal sin atribuirle una causa.",
     "id": 48,
     "photo": "/animales/48.webp",
+    "art": "/animales/arte/48-cobra.webp",
     "author": "Pavan Kumar N",
     "source": "https://commons.wikimedia.org/wiki/File:Indian_Cobra%2C_crop.jpg",
     "license": "by-sa/3.0"
@@ -828,6 +876,7 @@
     "practice": "Escribe un objetivo y dos caminos diferentes para acercarte a él.",
     "id": 49,
     "photo": "/animales/serpiente.webp",
+    "art": "/animales/arte/49-serpiente.webp",
     "author": "Reino Baptista",
     "source": "https://commons.wikimedia.org/wiki/File:Emerald_Tree_Boa_%28Corallus_caninus%29_at_San_Diego_Zoo_2010-07-17.jpg",
     "license": "by-sa/4.0"
@@ -845,6 +894,7 @@
     "practice": "Quédate unos segundos con un color, un aroma o una melodía.",
     "id": 50,
     "photo": "/animales/50.webp",
+    "art": "/animales/arte/50-colibri.webp",
     "author": "jeffreyw",
     "source": "https://commons.wikimedia.org/wiki/File:Archilochus_colubris_-flying_-male-8.jpg",
     "license": "by/2.0"
@@ -862,6 +912,7 @@
     "practice": "Invita a alguien a inventar una historia de dos frases.",
     "id": 51,
     "photo": "/animales/51.webp",
+    "art": "/animales/arte/51-delfin.webp",
     "author": "NASA",
     "source": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg",
     "license": "PD"
@@ -879,6 +930,7 @@
     "practice": "Escucha un sonido hasta que desaparezca antes de retomar tu tarea.",
     "id": 52,
     "photo": "/animales/52.webp",
+    "art": "/animales/arte/52-mantis-religiosa.webp",
     "author": "Charles J. Sharp",
     "source": "https://commons.wikimedia.org/wiki/File:European_praying_mantis_%28Mantis_religiosa%29_green_female_Dobruja.jpg",
     "license": "by-sa/4.0"
@@ -896,6 +948,7 @@
     "practice": "Busca una evidencia a favor y otra en contra de tu interpretación.",
     "id": 53,
     "photo": "/animales/53.webp",
+    "art": "/animales/arte/53-puma.webp",
     "author": "National Park Service",
     "source": "https://commons.wikimedia.org/wiki/File:Mountain_Lion_in_Glacier_National_Park.jpg",
     "license": "PD"

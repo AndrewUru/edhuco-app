@@ -46,11 +46,20 @@ import '../styles/oracle.css';
       </div>
     </section>
     <dialog aria-labelledby="animal-title" id="reading">
+      <div class="aura" aria-hidden="true">
+        <div class="giant"><img id="giant" alt="" /></div>
+        <div class="flare"></div>
+        <div class="motes"></div>
+      </div>
       <div class="sheet">
         <button type="button" class="close" aria-label="Cerrar carta" autofocus>×</button>
         <div class="portrait">
-          <img id="portrait" alt="" />
-          <div class="byline"><a id="origin" target="_blank" rel="noopener"></a> · <a id="licence" target="_blank" rel="noopener"></a></div>
+          <div class="frame"><img id="portrait" alt="" /><span class="sheen" aria-hidden="true"></span></div>
+          <div class="view" role="group" aria-label="Imagen de la carta">
+            <button type="button" data-view="photo" aria-pressed="true">Foto real</button>
+            <button type="button" data-view="art" aria-pressed="false">Ilustración</button>
+          </div>
+          <div class="byline">Fotografía: <a id="origin" target="_blank" rel="noopener"></a> · <a id="licence" target="_blank" rel="noopener"></a><br />La ilustración se ha generado con IA para EDHUCO.</div>
         </div>
         <div class="words">
           <span class="eyebrow" id="number"></span>

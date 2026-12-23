@@ -17,6 +17,8 @@ export function initOracle(){
   const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-card]'));
   const scene=new Scene(), camera=new PerspectiveCamera(38,1,1,5000);
   const renderer=new CSS3DRenderer();
+  // Sin recorte: la carta elegida en una esquina puede salir de la tirada al levantarse.
+  renderer.domElement.style.overflow='visible';
   spread.append(renderer.domElement);
   const pieces:CSS3DObject[]=[];
   const order=deck.slice();
@@ -81,14 +83,23 @@ export function initOracle(){
   function choose(i:number){
     if(locked||dialog.open)return;
     locked=true;
-    const piece=pieces[i];
+    const piece=pieces[i], card=order[i];
+    const face=piece.element.querySelector('img')!;
+    new Image().src=card.art;
     const reveal=()=>{
-      piece.rotation.y=0;locked=false;layout();openCard(order[i]);
+      face.src='/reverso.svg';piece.element.classList.remove('turned');
+      piece.rotation.set(0,0,0);piece.scale.setScalar(1);
+      locked=false;layout();openCard(card);
     };
     if(reduced){reveal();return;}
+    // La carta se levanta, gira, muestra al animal y viene hacia ti.
     flip=gsap.timeline({onUpdate:render,onComplete:reveal})
       .to(piece.position,{z:camera.position.z*.16,duration:.28,ease:'power2.out'})
-      .to(piece.rotation,{y:Math.PI/2,duration:.35,ease:'power2.in'},.08);
+      .to(piece.rotation,{x:0,z:0,y:Math.PI/2,duration:.3,ease:'power2.in'},.08)
+      .call(()=>{face.src=card.art;piece.element.classList.add('turned');piece.rotation.y=-Math.PI/2})
+      .to(piece.rotation,{y:0,duration:.38,ease:'back.out(1.6)'})
+      .to(piece.position,{x:0,y:-scene.position.y,z:camera.position.z*.5,duration:.62,ease:'power3.inOut'},'+=.18')
+      .to(piece.scale,{x:1.5,y:1.5,z:1.5,duration:.62,ease:'power3.inOut'},'<');
   }
   const resize=new ResizeObserver(()=>{if(!locked)layout()});
   resize.observe(spread);
@@ -117,6 +128,115 @@ export function initOracle(){
   }
   const off=audio.onChange(()=>{if(!audio.running)stop()});
   el('listen').onclick=listen;
+  // ── Efectos de la carta abierta ─────────────────────────
+  const sheet=dialog.querySelector<HTMLElement>('.sheet')!;
+  const giant=dialog.querySelector<HTMLElement>('.giant')!;
+  const flare=dialog.querySelector<HTMLElement>('.flare')!;
+  const motes=dialog.querySelector<HTMLElement>('.motes')!;
+  const frame=dialog.querySelector<HTMLElement>('.frame')!;
+  const words=Array.from(dialog.querySelectorAll<HTMLElement>('.words > *'));
+  let shown='';
+  let entrance:gsap.core.Timeline|undefined, leaving:gsap.core.Timeline|undefined, closing=false, closeTimer=0;
+  const tints=new Map<string,string>();
+  // Toma la luz dominante de la ilustración para teñir el halo y el borde.
+  function tint(src:string){
+    const apply=(c:string)=>{if(shown===src)dialog.style.setProperty('--glow',c)};
+    const known=tints.get(src);
+    if(known){apply(known);return;}
+    dialog.style.removeProperty('--glow');
+    const img=new Image();img.src=src;
+    img.decode().then(()=>{
+      const cv=document.createElement('canvas');cv.width=cv.height=12;
+      const g=cv.getContext('2d',{willReadFrequently:true});
+      if(!g)return;
+      g.drawImage(img,0,0,12,12);
+      const d=g.getImageData(0,0,12,12).data;
+      let r=0,gr=0,b=0,w=0;
+      for(let i=0;i<d.length;i+=4){
+        const mx=Math.max(d[i],d[i+1],d[i+2]),k=(mx-Math.min(d[i],d[i+1],d[i+2])+8)*mx;
+        r+=d[i]*k;gr+=d[i+1]*k;b+=d[i+2]*k;w+=k;
+      }
+      if(!w)return;
+      const f=235/Math.max(r,gr,b); // media ponderada llevada a un brillo fijo
+      const c=`rgb(${Math.round(r*f)},${Math.round(gr*f)},${Math.round(b*f)})`;
+      tints.set(src,c);apply(c);
+    }).catch(()=>{});
+  }
+  function spark(){
+    gsap.killTweensOf(motes.children);
+    motes.replaceChildren();
+    const reach=Math.min(innerWidth,innerHeight)*.6;
+    for(let i=0;i<34;i++){
+      const m=document.createElement('i');motes.append(m);
+      const a=Math.random()*Math.PI*2,r=reach*(.25+Math.random()*.75);
+      gsap.fromTo(m,{x:0,y:0,scale:.4+Math.random()*1.1,opacity:1},
+        {x:Math.cos(a)*r,y:Math.sin(a)*r-Math.random()*90,opacity:0,duration:1.3+Math.random()*1.7,ease:'power2.out',delay:Math.random()*.25});
+    }
+  }
+  function intro(){
+    entrance?.kill();leaving?.kill();clearTimeout(closeTimer);closing=false;
+    if(reduced){gsap.set([sheet,giant,frame,flare,...words],{clearProps:'all'});return;}
+    spark();
+    frame.classList.remove('shine');void frame.offsetWidth;frame.classList.add('shine');
+    const photo=el('portrait');
+    entrance=gsap.timeline()
+      .fromTo(giant,{opacity:0,scale:1.9},{opacity:1,scale:1,duration:1.9,ease:'expo.out'},0)
+      .fromTo(flare,{opacity:.95,scale:.15},{opacity:0,scale:2.6,duration:1.4,ease:'power2.out'},0)
+      .fromTo(sheet,{opacity:0},{opacity:1,duration:.7,ease:'power1.out'},.1)
+      .fromTo(frame,{scale:1.08},{scale:1,duration:1.6,ease:'expo.out',clearProps:'scale'},.1)
+      .fromTo(photo,{clipPath:'circle(0% at 50% 45%)',filter:'brightness(2.6) blur(14px)'},{clipPath:'circle(75% at 50% 45%)',filter:'brightness(1) blur(0px)',duration:1.25,ease:'power2.inOut',clearProps:'clipPath,filter'},.3)
+      .fromTo(words,{opacity:0,y:14},{opacity:1,y:0,stagger:.045,duration:.5,ease:'power2.out',clearProps:'transform'},.55);
+  }
+  function dismiss(){
+    if(closing||!dialog.open)return;
+    if(reduced){dialog.close();return;}
+    closing=true;entrance?.kill();
+    const finish=()=>{if(closing)dialog.close()};
+    // El temporizador garantiza el cierre aunque la animación se retrase.
+    closeTimer=window.setTimeout(finish,650);
+    leaving=gsap.timeline({onComplete:finish})
+      .to(sheet,{opacity:0,duration:.28,ease:'power2.in'})
+      .to(giant,{opacity:0,scale:1.12,duration:.42,ease:'power2.in'},0);
+  }
+  // Inclinación holográfica del retrato y paralaje del primer plano gigante.
+  const mouse=(e:PointerEvent)=>!reduced&&e.pointerType==='mouse';
+  frame.onpointermove=e=>{
+    if(!mouse(e))return;
+    const r=frame.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    frame.style.setProperty('--mx',px*100+'%');frame.style.setProperty('--my',py*100+'%');
+    gsap.to(frame,{rotationY:(px-.5)*6,rotationX:(.5-py)*6,transformPerspective:900,duration:.45,overwrite:'auto'});
+  };
+  frame.onpointerleave=()=>gsap.to(frame,{rotationX:0,rotationY:0,duration:.7,ease:'power2.out',overwrite:'auto'});
+  dialog.onpointermove=e=>{
+    if(!mouse(e)||closing)return;
+    gsap.to(giant,{x:(.5-e.clientX/innerWidth)*36,y:(.5-e.clientY/innerHeight)*26,duration:1.4,ease:'power2.out',overwrite:'auto'});
+  };
+  // Alterna entre la fotografía real (por defecto) y la ilustración; el fondo gigante la acompaña.
+  const views=Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-view]'));
+  // El marco toma la proporción real de la imagen para que el desvanecido siga sus bordes.
+  el<HTMLImageElement>('portrait').addEventListener('load',e=>{
+    const i=e.currentTarget as HTMLImageElement;
+    if(i.naturalWidth&&i.naturalHeight)frame.style.setProperty('--ratio',String(i.naturalWidth/i.naturalHeight));
+  });
+  function showView(v:'art'|'photo',animate=true){
+    const photo=el<HTMLImageElement>('portrait'),big=el<HTMLImageElement>('giant');
+    const swap=()=>{
+      shown=v==='art'?selected.art:selected.photo;
+      photo.src=big.src=shown;
+      photo.alt=(v==='art'?'Ilustración de ':'Fotografía real de ')+selected.name.toLowerCase();
+      frame.classList.toggle('real',v==='photo');
+      tint(shown);
+    };
+    views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));
+    if(!animate||reduced){swap();return;}
+    gsap.timeline()
+      .to([photo,big],{opacity:0,duration:.2,ease:'power1.in',overwrite:'auto'})
+      .call(swap)
+      .to([photo,big],{opacity:1,duration:.45,ease:'power1.out'});
+  }
+  views.forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true')showView(b.dataset.view as 'art'|'photo')});
+  dialog.onclick=e=>{if(e.target===dialog||(e.target as Element).closest('.aura'))dismiss()};
+  dialog.oncancel=e=>{if(!reduced){e.preventDefault();dismiss()}};
   function openCard(c:typeof selected){
     selected=c;stop();
     el('notice').textContent='';
@@ -124,19 +244,22 @@ export function initOracle(){
     el('animal-title').textContent=c.name;
     for(const k of ['quality','message','meaning','light','shadow','question','practice'] as const)el(k).textContent=c[k];
     el('sides').textContent='Laterales · '+c.sides;
-    const photo=el<HTMLImageElement>('portrait');
-    photo.alt=c.name;photo.src=c.photo;
+    gsap.killTweensOf([el('portrait'),el('giant')]);gsap.set([el('portrait'),el('giant')],{opacity:1});
+    showView('photo',false);
+    new Image().src=c.art;
     const source=el<HTMLAnchorElement>('origin'),lic=el<HTMLAnchorElement>('licence');
     source.href=c.source;source.textContent=c.author+' · Commons';
     lic.href=c.license==='PD'?c.source:'https://creativecommons.org/licenses/'+c.license+'/';
     lic.textContent=c.license==='PD'?'Dominio público':'CC '+c.license.replace('/',' ').toUpperCase();
-    dialog.showModal();dialog.scrollTop=0;
-    if(!reduced)gsap.fromTo(dialog,{rotationY:-65,transformPerspective:1200,opacity:.2},{rotationY:0,opacity:1,duration:.56,ease:'power3.out',overwrite:true});
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
+    intro();
     if(audio.running)listen();
   }
-  dialog.querySelector<HTMLButtonElement>('.close')!.onclick=()=>dialog.close();
+  dialog.querySelector<HTMLButtonElement>('.close')!.onclick=dismiss;
   dialog.onclose=()=>{
-    stop();
+    stop();entrance?.kill();leaving?.kill();clearTimeout(closeTimer);closing=false;
+    gsap.killTweensOf(motes.children);motes.replaceChildren();
     if(location.hash.startsWith('#carta-'))history.replaceState(history.state,'',location.pathname);
   };
   el('again').onclick=()=>{
@@ -181,7 +304,8 @@ export function initOracle(){
   fromHash();window.addEventListener('hashchange',fromHash);
   document.addEventListener('astro:before-swap',()=>{
     stop();off();resize.disconnect();breath?.kill();flip?.kill();
-    gsap.ticker.remove(wave);gsap.killTweensOf([dialog,renderer.domElement]);
+    entrance?.kill();leaving?.kill();clearTimeout(closeTimer);
+    gsap.ticker.remove(wave);gsap.killTweensOf([renderer.domElement,sheet,giant,flare,frame,...words,...motes.children]);
     window.removeEventListener('hashchange',fromHash);
     scene.clear();
   },{once:true});

@@ -1,0 +1,320 @@
+[
+  {
+    "id": "01",
+    "nombre": "Escarabajo",
+    "cualidad": "Perseverancia",
+    "imagen": "animales/01-escarabajo.webp"
+  },
+  {
+    "id": "02",
+    "nombre": "Ciervo",
+    "cualidad": "Vitalidad",
+    "imagen": "animales/02-ciervo.webp"
+  },
+  {
+    "id": "03",
+    "nombre": "León",
+    "cualidad": "Fuerza",
+    "imagen": "animales/03-leon.webp"
+  },
+  {
+    "id": "04",
+    "nombre": "Elefante",
+    "cualidad": "Paciencia",
+    "imagen": "animales/04-elefante.webp"
+  },
+  {
+    "id": "05",
+    "nombre": "Libélula",
+    "cualidad": "Rapidez",
+    "imagen": "animales/05-libelula.webp"
+  },
+  {
+    "id": "06",
+    "nombre": "Camaleón",
+    "cualidad": "Paciencia",
+    "imagen": "animales/06-camaleon.webp"
+  },
+  {
+    "id": "07",
+    "nombre": "Ballena",
+    "cualidad": "Fortaleza",
+    "imagen": "animales/07-ballena.webp"
+  },
+  {
+    "id": "08",
+    "nombre": "Hormiga",
+    "cualidad": "Laboriosidad",
+    "imagen": "animales/08-hormiga.webp"
+  },
+  {
+    "id": "09",
+    "nombre": "Mariposa",
+    "cualidad": "Libertad",
+    "imagen": "animales/09-mariposa.webp"
+  },
+  {
+    "id": "10",
+    "nombre": "Orca",
+    "cualidad": "Fuerza",
+    "imagen": "animales/10-orca.webp"
+  },
+  {
+    "id": "11",
+    "nombre": "Cocodrilo",
+    "cualidad": "Sentido común",
+    "imagen": "animales/11-cocodrilo.webp"
+  },
+  {
+    "id": "12",
+    "nombre": "Búho",
+    "cualidad": "Educación",
+    "imagen": "animales/12-buho.webp"
+  },
+  {
+    "id": "13",
+    "nombre": "Lobo",
+    "cualidad": "Protección",
+    "imagen": "animales/13-lobo.webp"
+  },
+  {
+    "id": "14",
+    "nombre": "Abeja",
+    "cualidad": "Cooperación",
+    "imagen": "animales/14-abeja.webp"
+  },
+  {
+    "id": "15",
+    "nombre": "Cisne",
+    "cualidad": "Fidelidad",
+    "imagen": "animales/15-cisne.webp"
+  },
+  {
+    "id": "16",
+    "nombre": "Tortuga",
+    "cualidad": "Longevidad",
+    "imagen": "animales/16-tortuga.webp"
+  },
+  {
+    "id": "17",
+    "nombre": "Cuervo",
+    "cualidad": "Dirección",
+    "imagen": "animales/17-cuervo.webp"
+  },
+  {
+    "id": "18",
+    "nombre": "Águila",
+    "cualidad": "Visión",
+    "imagen": "animales/18-aguila.webp"
+  },
+  {
+    "id": "19",
+    "nombre": "Búfalo",
+    "cualidad": "Generosidad",
+    "imagen": "animales/19-bufalo.webp"
+  },
+  {
+    "id": "20",
+    "nombre": "Pantera",
+    "cualidad": "Poder",
+    "imagen": "animales/20-pantera.webp"
+  },
+  {
+    "id": "21",
+    "nombre": "Lagartija",
+    "cualidad": "Curiosidad",
+    "imagen": "animales/21-lagartija.webp"
+  },
+  {
+    "id": "22",
+    "nombre": "Lagarto",
+    "cualidad": "Coraje",
+    "imagen": "animales/22-lagarto.webp"
+  },
+  {
+    "id": "23",
+    "nombre": "Pavo real",
+    "cualidad": "Disciplina",
+    "imagen": "animales/23-pavo-real.webp"
+  },
+  {
+    "id": "24",
+    "nombre": "Zorro",
+    "cualidad": "Astucia",
+    "imagen": "animales/24-zorro.webp"
+  },
+  {
+    "id": "25",
+    "nombre": "Ser humano",
+    "cualidad": "Inteligencia",
+    "imagen": "animales/25-ser-humano.webp"
+  },
+  {
+    "id": "26",
+    "nombre": "Caballo",
+    "cualidad": "Lealtad",
+    "imagen": "animales/26-caballo.webp"
+  },
+  {
+    "id": "27",
+    "nombre": "Jaguar",
+    "cualidad": "Voluntad",
+    "imagen": "animales/27-jaguar.webp"
+  },
+  {
+    "id": "28",
+    "nombre": "Ratón",
+    "cualidad": "Atención",
+    "imagen": "animales/28-raton.webp"
+  },
+  {
+    "id": "29",
+    "nombre": "Quetzal",
+    "cualidad": "Libertad",
+    "imagen": "animales/29-quetzal.webp"
+  },
+  {
+    "id": "30",
+    "nombre": "Canario",
+    "cualidad": "Contento",
+    "imagen": "animales/30-canario.webp"
+  },
+  {
+    "id": "31",
+    "nombre": "Tigre",
+    "cualidad": "Coraje",
+    "imagen": "animales/31-tigre.webp"
+  },
+  {
+    "id": "32",
+    "nombre": "Gato",
+    "cualidad": "Ternura",
+    "imagen": "animales/32-gato.webp"
+  },
+  {
+    "id": "33",
+    "nombre": "Oveja",
+    "cualidad": "Mansedumbre",
+    "imagen": "animales/33-oveja.webp"
+  },
+  {
+    "id": "34",
+    "nombre": "Perro",
+    "cualidad": "Lealtad",
+    "imagen": "animales/34-perro.webp"
+  },
+  {
+    "id": "35",
+    "nombre": "Cucaracha",
+    "cualidad": "Adaptación",
+    "imagen": "animales/35-cucaracha.webp"
+  },
+  {
+    "id": "36",
+    "nombre": "Iguana",
+    "cualidad": "Adaptación",
+    "imagen": "animales/36-iguana.webp"
+  },
+  {
+    "id": "37",
+    "nombre": "Mono",
+    "cualidad": "Curiosidad",
+    "imagen": "animales/37-mono.webp"
+  },
+  {
+    "id": "38",
+    "nombre": "Cóndor",
+    "cualidad": "Aceptación",
+    "imagen": "animales/38-condor.webp"
+  },
+  {
+    "id": "39",
+    "nombre": "Halcón",
+    "cualidad": "Valor",
+    "imagen": "animales/39-halcon.webp"
+  },
+  {
+    "id": "40",
+    "nombre": "Pulpo",
+    "cualidad": "Camuflaje",
+    "imagen": "animales/40-pulpo.webp"
+  },
+  {
+    "id": "41",
+    "nombre": "Araña",
+    "cualidad": "Creatividad",
+    "imagen": "animales/41-arana.webp"
+  },
+  {
+    "id": "42",
+    "nombre": "Pez tropical",
+    "cualidad": "Armonía",
+    "imagen": "animales/42-pez-tropical.webp"
+  },
+  {
+    "id": "43",
+    "nombre": "Tiburón",
+    "cualidad": "Efectividad",
+    "imagen": "animales/43-tiburon.webp"
+  },
+  {
+    "id": "44",
+    "nombre": "Mosca",
+    "cualidad": "Permanencia",
+    "imagen": "animales/44-mosca.webp"
+  },
+  {
+    "id": "45",
+    "nombre": "Oso",
+    "cualidad": "Previsión",
+    "imagen": "animales/45-oso.webp"
+  },
+  {
+    "id": "46",
+    "nombre": "Burro",
+    "cualidad": "Humildad",
+    "imagen": "animales/46-burro.webp"
+  },
+  {
+    "id": "47",
+    "nombre": "Ganso",
+    "cualidad": "Compañerismo",
+    "imagen": "animales/47-ganso.webp"
+  },
+  {
+    "id": "48",
+    "nombre": "Cobra",
+    "cualidad": "Sensibilidad",
+    "imagen": "animales/48-cobra.webp"
+  },
+  {
+    "id": "49",
+    "nombre": "Serpiente",
+    "cualidad": "Astucia",
+    "imagen": "animales/49-serpiente.webp"
+  },
+  {
+    "id": "50",
+    "nombre": "Colibrí",
+    "cualidad": "Alegría",
+    "imagen": "animales/50-colibri.webp"
+  },
+  {
+    "id": "51",
+    "nombre": "Delfín",
+    "cualidad": "Deleite",
+    "imagen": "animales/51-delfin.webp"
+  },
+  {
+    "id": "52",
+    "nombre": "Mantis religiosa",
+    "cualidad": "Atención",
+    "imagen": "animales/52-mantis-religiosa.webp"
+  },
+  {
+    "id": "53",
+    "nombre": "Puma",
+    "cualidad": "Sagacidad",
+    "imagen": "animales/53-puma.webp"
+  }
+]

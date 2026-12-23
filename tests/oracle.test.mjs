@@ -7,7 +7,7 @@ const cards = JSON.parse(read('src/data/cards.json'));
 
 test('La baraja conserva las 53 posiciones y sus imágenes', () => {
   assert.equal(cards.length, 53);
-  for (const key of ['name','photo','message','question','practice']) {
+  for (const key of ['name','photo','art','message','question','practice']) {
     assert.equal(new Set(cards.map(card => card[key])).size, 53, key);
   }
   cards.forEach((card, i) => {
@@ -17,6 +17,8 @@ test('La baraja conserva las 53 posiciones y sus imágenes', () => {
     }
     assert.equal(new URL(card.source).hostname, 'commons.wikimedia.org');
     assert.equal(read('public'+card.photo).toString('ascii',8,12), 'WEBP');
+    assert.match(card.art, new RegExp('^/animales/arte/' + String(card.id).padStart(2,'0') + '-[a-z-]+\\.webp$'));
+    assert.equal(read('public'+card.art).toString('ascii',8,12), 'WEBP');
   });
 });
 test('Las tres lecturas del recorrido coinciden con la colección', () => {
