@@ -12,12 +12,20 @@ import * as THREE from 'three';
 
 export type SceneMode = 'journey' | 'ritual' | 'quiz';
 
+/** Atmósfera de una fase del ritual: velocidad de las luciérnagas y cuánto responde la escena al sonido. */
+export interface Mood {
+  motion: number;
+  pulse: number;
+}
+export const CALM: Mood = { motion: 1, pulse: 1 };
+
 export interface Forest {
   setProgress(p: number): void;
   setMode(m: SceneMode): void;
   setAccent(hex: string): void;
   setLevelSource(fn: () => number): void;
   setBreath(startMs: number | null): void;
+  setMood(m: Mood): void;
 }
 
 let instance: Forest | null = null;
@@ -227,6 +235,10 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
   let progress = 0;
   let levelFn: () => number = () => 0;
   let breathStart: number | null = null;
+  const mood: Mood = { ...CALM };
+  const moodNow: Mood = { ...CALM };
+  let fireTime = 0;
+  let ringSize = 1;
   const accent = new THREE.Color('#d6b56d');
   const camPos = curve.getPoint(0);
   const camLook = curve.getPoint(0.03);
@@ -255,10 +267,16 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, clock.getDelta());
     const t = reduceMotion ? 0 : clock.elapsedTime;
-    const level = levelFn();
+    const rawLevel = levelFn();
     // With reduced motion the background only changes on input or during the ritual.
-    if (reduceMotion && !dirty && !level && !breathStart && ringColor.equals(accent)) return;
+    if (reduceMotion && !dirty && !rawLevel && !breathStart && ringColor.equals(accent)) return;
     dirty = false;
+    // La atmósfera cambia despacio entre fases.
+    const km = reduceMotion ? 1 : 1 - Math.exp(-dt * 0.8);
+    moodNow.motion += (mood.motion - moodNow.motion) * km;
+    moodNow.pulse += (mood.pulse - moodNow.pulse) * km;
+    const level = Math.min(1, rawLevel * moodNow.pulse);
+    if (!reduceMotion) fireTime += dt * moodNow.motion;
 
     if (mode === 'journey') {
       progress += reduceMotion ? target - progress : (target - progress) * (1 - Math.exp(-dt * 3.2));
@@ -286,13 +304,16 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
     if (reduceMotion) ringColor.copy(accent);
     else ringColor.lerp(accent, 1 - Math.exp(-dt * 1.5));
     fireMat.uniforms.uColor.value.copy(ringColor).lerp(fireTint, 0.35);
-    fireMat.uniforms.uTime.value = t;
+    // El tiempo de las luciérnagas se acumula: cambiar su velocidad no las hace saltar.
+    fireMat.uniforms.uTime.value = fireTime;
     fireMat.uniforms.uLevel.value = level;
     (glow.material as THREE.ShaderMaterial).uniforms.uLevel.value = level;
 
     // el círculo respira y late
     const breath = breathStart !== null ? breathValue(breathStart) : 0;
-    const s = 1 + breath * 0.14 + level * 0.12;
+    // En el ritual el círculo es algo menor, para que el texto quepa alrededor sin pisarlo.
+    ringSize += ((mode === 'ritual' ? 0.78 : 1) - ringSize) * (reduceMotion ? 1 : 1 - Math.exp(-dt * 1.5));
+    const s = (1 + breath * 0.2 + level * 0.12) * ringSize;
     ring.scale.setScalar(s);
     ring.lookAt(camera.position);
     if (!reduceMotion) tickRing.rotation.z = t * 0.02;
@@ -329,6 +350,10 @@ export function initForest(canvas: HTMLCanvasElement): Forest | null {
     setBreath(start) {
       dirty = true;
       breathStart = start;
+    },
+    setMood(m) {
+      dirty = true;
+      Object.assign(mood, m);
     },
   };
   return instance;

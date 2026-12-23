@@ -116,6 +116,11 @@ class AudioEngine {
     if (immediate) this.drumBpm = bpm;
   }
 
+  /** Último nivel calculado por level(), sin volver a medir (level() suaviza y solo debe llamarse una vez por frame). */
+  get lastLevel(): number {
+    return this.smoothLevel;
+  }
+
   /** Nivel de audio suavizado 0..1, para que los visuales respiren con el sonido. */
   level(): number {
     if (!this.ctx || !this.running) {

@@ -1,12 +1,16 @@
 ---
 import JournalControls from '../components/JournalControls.astro';
 import Base from '../layouts/Base.astro';
+import deck from '../data/cards.json';
 import { phases, totalSeconds } from '../data/ritual';
 
 const minutes = Math.round(totalSeconds / 60);
+// Lo mínimo de cada carta para el animal que emerge durante el viaje.
+const companions = deck.map((c) => ({ id: c.id, name: c.name, quality: c.quality, photo: c.photo }));
 ---
 
 <Base scene="ritual" title="Ritual sonoro guiado · EDHUCO" description="Un viaje sonoro guiado de unos minutos con respiración, tambor, flauta y cuenco.">
+  <script is:inline type="application/json" data-companions set:html={JSON.stringify(companions)} />
   <div class="stage" data-ritual data-state="intro">
     <!-- Introducción -->
     <section class="view intro" aria-labelledby="ritual-title">
@@ -22,18 +26,24 @@ const minutes = Math.round(totalSeconds / 60);
       <p class="note">Esta práctica no sustituye un acompañamiento terapéutico.</p>
     </section>
 
-    <!-- En curso -->
+    <!-- En curso: el texto se coloca alrededor del círculo, que siempre está en el centro de la pantalla -->
     <section class="view running" aria-label="Ritual en curso">
-      <ol class="steps" aria-hidden="true">
-        {phases.map((p) => <li data-step={p.id}><span>{p.title}</span></li>)}
-      </ol>
-      <div class="center">
+      <div class="mist" aria-hidden="true"></div>
+      <div class="beat" aria-hidden="true"></div>
+      <div class="above">
         <p class="phase-count" data-count></p>
         <h2 data-title></h2>
-        <p class="breath" data-breath aria-hidden="true"></p>
-        <p class="line" data-line aria-live="polite"></p>
       </div>
+      <div class="inside" aria-hidden="true">
+        <div class="breath-light"></div>
+        <div class="companion"><img data-companion-img alt="" /></div>
+        <p class="breath"><span data-breath-word></span><strong data-breath-num></strong></p>
+      </div>
+      <p class="line" data-line aria-live="polite"></p>
       <div class="controls">
+        <ol class="steps" aria-hidden="true">
+          {phases.map((p) => <li data-step={p.id}><span>{p.title}</span></li>)}
+        </ol>
         <div class="bar" aria-hidden="true"><span data-bar></span></div>
         <div class="row">
           <span class="time" data-time>0:00</span>
@@ -50,6 +60,15 @@ const minutes = Math.round(totalSeconds / 60);
     <section class="view done" aria-labelledby="done-title">
       <span class="eyebrow">Ritual completado</span>
       <h2 id="done-title">De vuelta en el claro</h2>
+      <div class="met" data-met hidden>
+        <img data-met-img alt="" width="96" height="96" />
+        <div>
+          <span class="eyebrow">Te acompañó</span>
+          <strong data-met-name></strong>
+          <span class="met-quality" data-met-quality></span>
+          <a data-met-link href="/oraculo/">Ver su carta →</a>
+        </div>
+      </div>
       <label class="journal">
         <span>Una palabra o frase que quieras recordar</span>
         <textarea rows="3" data-journal autocomplete="off" spellcheck="false" placeholder="Escribe aquí…"></textarea>
@@ -73,72 +92,98 @@ const minutes = Math.round(totalSeconds / 60);
   .view { display: none; }
   [data-state='intro'] .intro,
   [data-state='done'] .done { display: grid; align-content: center; gap: 1.1rem; max-width: 34rem; margin: 0 auto; width: 100%; }
-  [data-state='running'] .running { display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; width: 100%; }
+  [data-state='running'] .running { display: block; }
 
   h1 { font-size: clamp(2.8rem, 10vw, 4.6rem); }
   h2 { font-size: clamp(2.4rem, 9vw, 4rem); }
   .intro > p:not(.note) { color: var(--muted); font-size: 1.05rem; }
-  .intro, .done {
-    padding: 1.6rem;
-    border-radius: 28px;
-    background: radial-gradient(ellipse at 40% 45%, rgba(8, 13, 11, 0.78), rgba(8, 13, 11, 0.35) 80%);
+
+  /* Introducción y final sin caja: un halo sin bordes detrás del texto. */
+  .intro, .done { position: relative; isolation: isolate; text-shadow: 0 2px 12px #020906b0; }
+  .intro::before, .done::before {
+    content: '';
+    position: absolute;
+    inset: -14% -22%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, #04100ed6, #04100e80 55%, transparent);
   }
-  .prep {
-    margin: 0;
-    padding: 1rem 1.2rem;
-    list-style: none;
-    display: grid;
-    gap: 0.5rem;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: rgba(8, 13, 11, 0.55);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    font-size: 0.92rem;
-    color: var(--muted);
-  }
+  .prep { margin: 0.2rem 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; font-size: 0.95rem; color: var(--muted); }
   .prep li::before { content: '✦'; color: var(--accent); margin-right: 0.6rem; font-size: 0.7rem; }
   .big { min-height: 56px; font-size: 1.05rem; justify-self: start; }
 
-  .steps {
-    list-style: none;
-    margin: 0 auto;
-    padding: 0;
-    display: flex;
-    gap: 0.35rem;
-    width: 100%;
-    max-width: 34rem;
+  /* ── Ritual en curso ──────────────────────────────────
+     --ring: radio en pantalla del círculo de la escena en su respiración máxima. */
+  .running { position: fixed; inset: 0; --ring: 24vh; pointer-events: none; }
+  @media (max-aspect-ratio: 4/5) { .running { --ring: 20.5vh; } }
+  .above, .line { position: absolute; left: 50%; translate: -50% 0; width: min(100% - 2.5rem, 34rem); text-align: center; text-shadow: 0 2px 18px rgba(5, 9, 8, 0.95), 0 0 4px rgba(5, 9, 8, 0.6); }
+  .above { bottom: calc(50% + var(--ring) + 1rem); display: grid; gap: 0.35rem; }
+  .phase-count { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); }
+  .above h2 { font-size: clamp(2.2rem, 7vh, 3.8rem); line-height: 1; }
+  .line { top: calc(50% + var(--ring) + 1rem); font-family: var(--serif); font-size: clamp(1.25rem, 3.2vh, 1.8rem); line-height: 1.25; transition: opacity 0.8s; }
+  .line.fade { opacity: 0; }
+
+  .inside { position: absolute; left: 50%; top: 50%; width: calc(var(--ring) * 2); aspect-ratio: 1; translate: -50% -50%; display: grid; place-items: center; }
+  .inside > * { grid-area: 1 / 1; }
+  /* Luz que se expande al inhalar y se recoge al exhalar (--b va de 0 a 1). */
+  .breath-light {
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent) 18%, transparent) 60%, transparent);
+    mix-blend-mode: screen;
+    opacity: calc(0.15 + var(--b, 0) * 0.7);
+    scale: calc(0.6 + var(--b, 0) * 0.5);
   }
-  .steps li { flex: 1; display: grid; gap: 0.35rem; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); text-align: center; }
+  .breath { display: grid; justify-items: center; gap: 0.1rem; color: var(--ink); text-shadow: 0 0 18px rgba(5, 9, 8, 0.9); }
+  .breath span { font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 3vh, 1.6rem); color: var(--ink); text-shadow: 0 0 14px #050908, 0 0 5px #050908; }
+  .breath strong { font: 400 clamp(3rem, 9vh, 5rem) / 1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+
+  /* El animal del viaje: emerge de la niebla dentro del círculo. */
+  .companion { width: 54%; aspect-ratio: 1; opacity: 0; scale: 1.15; filter: blur(22px); transition: opacity 7s ease, scale 9s ease, filter 7s ease; }
+  .companion img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent); mask-image: radial-gradient(closest-side, #000 52%, transparent); filter: brightness(0.92) saturate(1.05); }
+  [data-companion='here'] .companion { opacity: 1; scale: 1; filter: blur(0); }
+  [data-companion='gone'] .companion { opacity: 0; filter: blur(16px); transition-duration: 4s; }
+
+  /* Niebla y latido: cada fase marca su densidad (--mist) y el tambor hace latir la luz (--pulse). */
+  .mist, .beat { position: absolute; inset: 0; z-index: -1; }
+  .mist {
+    opacity: var(--mist, 0);
+    transition: opacity 6s ease;
+    background:
+      radial-gradient(ellipse 70% 40% at 20% 70%, #c9d8cf55, transparent 70%),
+      radial-gradient(ellipse 60% 35% at 80% 35%, #b9ccc444, transparent 70%),
+      radial-gradient(ellipse 90% 50% at 50% 95%, #d6e2dc66, transparent 70%);
+    background-size: 160% 160%;
+    animation: drift 38s ease-in-out infinite alternate;
+  }
+  @keyframes drift { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+  .beat { background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 55%); mix-blend-mode: screen; opacity: calc(var(--pulse, 0) * 0.6); }
+
+  .controls { position: absolute; left: 50%; translate: -50% 0; bottom: max(1.2rem, env(safe-area-inset-bottom)); width: min(100% - 2.5rem, 34rem); display: grid; gap: 0.7rem; pointer-events: auto; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.35rem; }
+  .steps li { flex: 1; display: grid; gap: 0.35rem; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); text-align: center; }
   .steps li::before { content: ''; height: 2px; border-radius: 2px; background: var(--line); transition: background 0.6s; }
   .steps li.past::before { background: color-mix(in srgb, var(--accent) 60%, transparent); }
   .steps li.now::before { background: var(--accent); }
   .steps li.now { color: var(--ink); }
-  @media (max-width: 520px) { .steps li span { display: none; } }
-
-  .center {
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    text-align: center;
-    gap: 0.8rem;
-    max-width: 30rem;
-    margin: 0 auto;
-    text-shadow: 0 2px 18px rgba(5, 9, 8, 0.9);
-  }
-  .phase-count { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); }
-  .breath { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--accent); min-height: 1.6em; }
-  .line { font-family: var(--serif); font-size: clamp(1.5rem, 5.5vw, 2rem); line-height: 1.25; min-height: 3.8em; transition: opacity 0.8s; }
-  .line.fade { opacity: 0; }
-
-  .controls { display: grid; gap: 0.8rem; max-width: 34rem; width: 100%; margin: 0 auto; }
   .bar { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
   .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s linear; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
   .time { font-variant-numeric: tabular-nums; color: var(--soft); font-size: 0.85rem; }
   .buttons { display: flex; gap: 0.5rem; }
   .buttons .btn { min-height: 44px; padding: 0.55rem 1rem; font-size: 0.85rem; }
+  @media (max-width: 520px) { .steps li span { display: none; } }
+  @media (max-height: 740px) { .steps li span { display: none; } .phase-count { display: none; } }
 
+  /* ── Final ── */
+  .met { display: flex; align-items: center; gap: 1rem; }
+  .met[hidden] { display: none; }
+  .met img { width: 96px; height: 96px; flex: none; object-fit: cover; border-radius: 50%; border: 1px solid var(--line); box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .met div { display: grid; gap: 0.15rem; }
+  .met strong { font: 500 2rem/1.05 var(--serif); }
+  .met-quality { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 1.2rem; }
+  .met a { font-size: 0.88rem; text-underline-offset: 0.2em; }
   .journal { display: grid; gap: 0.5rem; font-size: 0.9rem; color: var(--muted); }
   textarea {
     font: inherit;
@@ -151,13 +196,20 @@ const minutes = Math.round(totalSeconds / 60);
   }
   textarea:focus { outline: none; border-color: var(--accent); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mist { animation: none; transition: none; }
+    .companion, [data-companion='gone'] .companion { transition: opacity 1s; scale: 1; filter: none; }
+    .breath-light { scale: 1; }
+  }
 </style>
 
 <script>
-  import { getForest } from '../lib/forest';
+  import { getForest, breathValue, BREATH_IN, BREATH_OUT, CALM } from '../lib/forest';
   import { audio, type Layer } from '../lib/audio';
-  import { breathValue, BREATH_IN, BREATH_OUT } from '../lib/forest';
   import { phases, totalSeconds } from '../data/ritual';
+
+  interface Companion { id: number; name: string; quality: string; photo: string }
 
   const ALL: Layer[] = ['drone', 'drum', 'flute', 'bowl'];
   const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -166,6 +218,8 @@ const minutes = Math.round(totalSeconds / 60);
     if (!root) return;
     const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
     const forest = getForest();
+    const running = $('.running');
+    const companions: Companion[] = JSON.parse(document.querySelector('[data-companions]')?.textContent ?? '[]');
 
     // ?escala=0.1 acelera el ritual para pruebas
     const scale = Number(new URLSearchParams(location.search).get('escala')) || 1;
@@ -181,12 +235,23 @@ const minutes = Math.round(totalSeconds / 60);
     let raf = 0;
     let breathStart: number | null = null;
     let wakeLock: { release(): Promise<void> } | null = null;
+    let companion: Companion | undefined;
+    let met = false;
 
     const dur = (i: number) => phases[i].seconds * scale * 1000;
 
     function setState(s: 'intro' | 'running' | 'done') {
       root.dataset.state = s;
       window.scrollTo({ top: 0 });
+    }
+
+    // El animal del viaje: se elige al empezar para que su imagen ya esté cargada cuando emerja.
+    function chooseCompanion() {
+      companion = companions[Math.floor(Math.random() * companions.length)];
+      met = false;
+      delete root.dataset.companion;
+      if (!companion) return;
+      $<HTMLImageElement>('[data-companion-img]').src = companion.photo;
     }
 
     function applyPhase(i: number) {
@@ -200,7 +265,11 @@ const minutes = Math.round(totalSeconds / 60);
       breathStart = ph.breath ? performance.now() : null;
       forest?.setBreath(breathStart);
       forest?.setAccent(ph.accent);
+      forest?.setMood(ph.mood);
       document.documentElement.style.setProperty('--accent', ph.accent);
+      running.style.setProperty('--mist', String(ph.mist));
+      // Al dejar el viaje, el animal vuelve a la niebla.
+      if (met && ph.animalAt === undefined) root.dataset.companion = 'gone';
 
       $('[data-count]').textContent = `Fase ${i + 1} de ${phases.length}`;
       $('[data-title]').textContent = ph.title;
@@ -231,6 +300,10 @@ const minutes = Math.round(totalSeconds / 60);
       if (li !== lineIndex) {
         lineIndex = li;
         showLine(ph.lines[li]);
+        if (ph.animalAt !== undefined && li >= ph.animalAt && companion && !met) {
+          met = true;
+          root.dataset.companion = 'here';
+        }
       }
 
       // el tambor se va apagando en el cierre del regreso
@@ -243,16 +316,22 @@ const minutes = Math.round(totalSeconds / 60);
       if (inPhase >= dur(phaseIndex)) next();
     }
 
-    function breathLoop() {
-      raf = requestAnimationFrame(breathLoop);
-      const el = $('[data-breath]');
+    // Cada frame: cuenta de la respiración, luz que respira y latido con el sonido.
+    function frameLoop() {
+      raf = requestAnimationFrame(frameLoop);
+      const word = $('[data-breath-word]'), num = $('[data-breath-num]');
       if (breathStart === null) {
-        el.textContent = '';
-        return;
+        word.textContent = num.textContent = '';
+        running.style.setProperty('--b', '0');
+      } else {
+        const t = (performance.now() - breathStart) % (BREATH_IN + BREATH_OUT);
+        const inhale = t < BREATH_IN;
+        word.textContent = inhale ? 'Inhala' : 'Exhala';
+        num.textContent = String(Math.ceil(((inhale ? BREATH_IN : BREATH_IN + BREATH_OUT) - t) / 1000));
+        running.style.setProperty('--b', breathValue(breathStart).toFixed(3));
       }
-      const t = (performance.now() - breathStart) % (BREATH_IN + BREATH_OUT);
-      el.textContent = t < BREATH_IN ? 'Inhala…' : 'Exhala…';
-      el.style.opacity = String(0.45 + breathValue(breathStart) * 0.55);
+      const pulse = phases[phaseIndex]?.mood.pulse ?? 1;
+      running.style.setProperty('--pulse', pulse > 1.5 ? Math.min(1, audio.lastLevel * pulse).toFixed(3) : '0');
     }
 
     async function lockScreen() {
@@ -270,13 +349,14 @@ const minutes = Math.round(totalSeconds / 60);
       elapsedBefore = 0;
       paused = false;
       lastTick = performance.now();
+      chooseCompanion();
       setPauseUI();
       setState('running');
       applyPhase(0);
       clearInterval(timer);
       timer = window.setInterval(tick, 200);
       cancelAnimationFrame(raf);
-      breathLoop();
+      frameLoop();
       void lockScreen();
     }
 
@@ -291,8 +371,19 @@ const minutes = Math.round(totalSeconds / 60);
       cancelAnimationFrame(raf);
       breathStart = null;
       forest?.setBreath(null);
+      forest?.setMood(CALM);
       void wakeLock?.release().catch(() => {});
       wakeLock = null;
+    }
+
+    function showMet() {
+      const box = $('[data-met]');
+      box.hidden = !(met && companion);
+      if (!met || !companion) return;
+      $<HTMLImageElement>('[data-met-img]').src = companion.photo;
+      $('[data-met-name]').textContent = companion.name;
+      $('[data-met-quality]').textContent = companion.quality;
+      $<HTMLAnchorElement>('[data-met-link]').href = `/oraculo/#carta-${companion.id}`;
     }
 
     function finish() {
@@ -301,6 +392,7 @@ const minutes = Math.round(totalSeconds / 60);
       audio.strikeBowl(146.83);
       forest?.setAccent('#d6b56d');
       document.documentElement.style.setProperty('--accent', '#d6b56d');
+      showMet();
       setState('done');
     }
 

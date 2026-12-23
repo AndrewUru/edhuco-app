@@ -1,4 +1,5 @@
 import type { Layer } from '../lib/audio';
+import type { Mood } from '../lib/forest';
 
 export interface Phase {
   id: string;
@@ -8,6 +9,12 @@ export interface Phase {
   drumBpm?: number;
   breath?: boolean;
   accent: string;
+  /** motion: velocidad de las luciérnagas · pulse: cuánto late la escena con el sonido */
+  mood: Mood;
+  /** Densidad de la niebla sobre la escena, 0..1 */
+  mist: number;
+  /** Índice de la línea con la que el animal del viaje emerge en el círculo */
+  animalAt?: number;
   lines: string[];
 }
 
@@ -20,6 +27,8 @@ export const phases: Phase[] = [
     layers: ['drone'],
     breath: true,
     accent: '#d6b56d',
+    mood: { motion: 0.6, pulse: 1 },
+    mist: 0.15,
     lines: [
       'Busca una postura cómoda. Si quieres, cierra los ojos.',
       'Sigue el círculo: inhala en cuatro, exhala en seis.',
@@ -32,6 +41,8 @@ export const phases: Phase[] = [
     seconds: 60,
     layers: ['drone', 'bowl'],
     accent: '#c9a46a',
+    mood: { motion: 0.4, pulse: 1.3 },
+    mist: 0.2,
     lines: [
       'Siente el contacto de tu cuerpo con el suelo.',
       'Imagina raíces que bajan desde ti hacia la tierra.',
@@ -45,6 +56,8 @@ export const phases: Phase[] = [
     layers: ['drone', 'drum'],
     drumBpm: 120,
     accent: '#d9a85b',
+    mood: { motion: 1, pulse: 2.4 },
+    mist: 0.25,
     lines: [
       'El tambor marca el pulso de la tierra.',
       'No hace falta hacer nada. Deja que el ritmo te lleve.',
@@ -58,6 +71,9 @@ export const phases: Phase[] = [
     layers: ['drone', 'drum', 'flute'],
     drumBpm: 200,
     accent: '#9fbf86',
+    mood: { motion: 1.9, pulse: 2 },
+    mist: 0.65,
+    animalAt: 2,
     lines: [
       'Camina por el sendero sin prisa.',
       'Observa lo que aparece: luces, formas, sonidos.',
@@ -73,6 +89,8 @@ export const phases: Phase[] = [
     layers: ['drone', 'drum', 'bowl'],
     drumBpm: 66,
     accent: '#a9c2cf',
+    mood: { motion: 0.7, pulse: 1.4 },
+    mist: 0.25,
     lines: [
       'Da las gracias a lo que has encontrado.',
       'El tambor se vuelve lento. Vuelve por el mismo sendero.',
@@ -85,6 +103,8 @@ export const phases: Phase[] = [
     seconds: 40,
     layers: ['bowl'],
     accent: '#d6b56d',
+    mood: { motion: 0.4, pulse: 1 },
+    mist: 0.08,
     lines: [
       'Mueve despacio las manos y los pies.',
       'Cuando quieras, abre los ojos.',
